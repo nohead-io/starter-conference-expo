@@ -29,6 +29,10 @@ export default function About() {
             yard, and open when the doors do on the morning of the workshop.
           </li>
           <li>
+            <strong>Questions</strong> for a speaker can be sent from the app, before a session or during it.
+            Somebody reads them first, and the ones we publish show with the session.
+          </li>
+          <li>
             <strong>The language</strong> is English. Olímpia and Albertina speak in Portuguese and Amparo in
             Galician, with an interpreter beside them.
           </li>

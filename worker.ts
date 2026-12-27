@@ -14,11 +14,23 @@ await render.preload()
  */
 const EDGE = "max-age=30, stale-while-revalidate=30"
 
-type Env = Parameters<typeof render>[1]
+type Env = Parameters<typeof render>[1] & {
+  /** The rate limit in wrangler.jsonc. */
+  WRITES: { limit(options: { key: string }): Promise<{ success: boolean }> }
+}
 type Context = Parameters<typeof render>[2]
 
 export default {
   async fetch(request: Request, env: Env, ctx: Context): Promise<Response> {
+    const read = request.method === "GET" || request.method === "HEAD"
+    if (!read) {
+      const { success } = await env.WRITES.limit({ key: request.headers.get("CF-Connecting-IP") ?? "" })
+      if (!success) {
+        const error = "Too many questions are coming from this network. Try again in a minute."
+        return Response.json({ error }, { status: 429 })
+      }
+    }
+
     let response: Response
     try {
       response = await render(request, env, ctx)
@@ -27,16 +39,15 @@ export default {
     }
 
     const html = response.headers.get("Content-Type")?.startsWith("text/html")
-    if (response.ok || (response.status === 404 && html)) {
+    if (read && (response.ok || (response.status === 404 && html))) {
       const body = html ? await response.text() : response.body
       // A component threw while it rendered, so part of the page is missing.
       const broken = typeof body === "string" && body.includes("<!--$!-->")
       if (!broken) return page(body, response.headers, response.status)
       response = new Response("A component failed to render: its error is logged above.", { status: 500 })
     }
-    // Redirects, and answers to what the site doesn't take, such as a POST to a page.
-    const read = request.method === "GET" || request.method === "HEAD"
-    if (response.status < 400 || (!read && response.status < 500)) return response
+    // Redirects, a method the address doesn't take, and answers to a question.
+    if (response.status < 400 || response.status === 405 || (!read && response.status < 500)) return response
 
     // Expo passes an error's own status and message on to visitors. They get a
     // plain page instead, and the log gets the reason. As it's a 503,

@@ -16,5 +16,12 @@
   // The website's address, such as https://example.com, for its canonical
   // links, share images and sitemap.
   "vars": { "SITE_URL": "" },
+  // How many questions a minute can come from one address. A conference's Wi-Fi
+  // is one address for everybody on it, so it isn't a low number. The ID is any
+  // number that no other rate limit in your Cloudflare account has. Each running
+  // copy of the Worker keeps its own count, so the limit is approximate. Don't
+  // add `placement`: it spreads visitors over so many copies that nobody is
+  // refused.
+  "ratelimits": [{ "name": "WRITES", "namespace_id": "927", "simple": { "limit": 30, "period": 60 } }],
   "observability": { "enabled": true },
 }

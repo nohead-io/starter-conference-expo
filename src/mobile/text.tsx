@@ -1,6 +1,6 @@
 import { createContext, use } from "react"
 import { StyleSheet, Text as NativeText, type TextProps } from "react-native"
-import { onInk, useColors } from "./theme"
+import { onBlock, onInk, useColors } from "./theme"
 
 type Kind = keyof typeof styles
 
@@ -15,6 +15,11 @@ const Surface = createContext<typeof onInk | null>(null)
 /** Text inside it is printed on an ink, not on the paper. */
 export const OnInk = ({ children }: { children: React.ReactNode }) => (
   <Surface value={onInk}>{children}</Surface>
+)
+
+/** Text inside it is on the dark block. */
+export const OnBlock = ({ children }: { children: React.ReactNode }) => (
+  <Surface value={onBlock}>{children}</Surface>
 )
 
 /** The colours of whatever is underneath: an ink or the paper. */

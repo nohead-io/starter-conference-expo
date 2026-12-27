@@ -23,6 +23,8 @@ The website is live at [starter-conference.nohead.io](https://starter-conference
 - **Now:** what's on, what starts next, and what you saved for later. Before the conference it's the cover, and the first session.
 - **The programme**, a day at a time, with a search of its titles, speakers and rooms that doesn't mind accents or a missing signal.
 - **Saved sessions**, kept on the phone, without an account. Two that overlap say so.
+- **Announcements**, on the first tab, with a badge when there's a new one. One about a session opens it.
+- **Questions:** anyone can ask the speakers of a session one, until it's over. Your team reads it first, and publishing it shows it with the session, in the app and on the website.
 - **The speakers and the venue**, and a page for each session and speaker, with the same changes and cancellations as the website.
 - **All of it offline** ([below](#how-the-app-works)). It follows the phone's dark mode and text size.
 
@@ -71,15 +73,16 @@ It creates what's missing and leaves what's already there alone, so running it a
 
 ## Keys
 
-The server needs one key from your Nohead project, set in `.env` (copy [`.env.example`](.env.example)):
+The server reads two keys from your Nohead project, set in `.env` (copy [`.env.example`](.env.example)). Neither is in the app, which reads the content from your website and sends questions to it:
 
-- **`NOHEAD_API_KEY`**, an [API key](https://docs.nohead.io/guides/api-keys) of its own: in the web app, under **API keys**, create one with **Published records only** on and the **Read records** and **Read assets** scopes. Only the server uses it: the app asks your website for its content, and holds no key.
+- **`NOHEAD_API_KEY`**, an [API key](https://docs.nohead.io/guides/api-keys) of its own: in the web app, under **API keys**, create one with **Published records only** on and the **Read records** and **Read assets** scopes.
+- **`NOHEAD_FORM_KEY`**, a second API key, for the questions attendees send: with only the **Write and publish records** scope, and **Published records only** off (such a key can't write). It can't read anything, but it can change and publish any record, so keep it on the server, which picks the fields it sets: someone can only send a question. Without this key, the app leaves the form out.
 
 The site's address, such as `https://example.com`, goes in [`wrangler.jsonc`](wrangler.jsonc) as `SITE_URL`, for its canonical links, sitemap and default share image. It can wait until you know it: without it, the pages leave out the canonical links and that image.
 
 ## Deploying to Cloudflare Workers
 
-Push the schema and seed the project first ([above](#the-content-model)). Then deploy with the button, which copies this repository into your GitHub account, creates the Worker, deploys on every push, and asks for the [key](#keys):
+Push the schema and seed the project first ([above](#the-content-model)). Then deploy with the button, which copies this repository into your GitHub account, creates the Worker, deploys on every push, and asks for the [keys](#keys):
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/nohead-io/starter-conference-expo)
 
@@ -90,10 +93,14 @@ pnpm build
 pnpm wrangler deploy
 ```
 
-The first deploy creates the Worker. Then set the [key](#keys), which it asks for:
+The first deploy creates the Worker. Then set the [keys](#keys), one at a time, as each asks for its value:
 
 ```bash
 pnpm wrangler secret put NOHEAD_API_KEY
+```
+
+```bash
+pnpm wrangler secret put NOHEAD_FORM_KEY
 ```
 
 ## How the website works
@@ -109,6 +116,8 @@ pnpm wrangler secret put NOHEAD_API_KEY
 **The website and the app share their addresses.** A route in [`src/app`](src/app) names a screen, such as `#screens/venue`, and `imports` in [`package.json`](package.json) finds it in [`src/website`](src/website) for the web and in [`src/mobile`](src/mobile) for a phone. So a new route needs a file in both. What they share, such as the dates and the order of the programme, is in [`src/lib`](src/lib).
 
 **The app keeps a copy of the conference.** It reads all of it in one request, about 15 KB, from [`/api/conference`](<src/app/api/conference+api.ts>) on your website, keeps it on the phone with the pictures, and draws every screen from that copy ([`conference.ts`](src/mobile/conference.ts)). It reads it again when it's opened and every two minutes while it's on the screen. When it can't, it says how old its copy is. Only the first start needs a connection.
+
+**A question goes through your server.** The app sends it to [`/api/questions`](<src/app/api/questions+api.ts>), which creates an unpublished record in Nohead, and Nohead checks its fields. What someone has written stays on the phone until it's sent ([`drafts.ts`](src/mobile/drafts.ts)). If the answer gets lost on the way, sending it again within a day doesn't ask it twice: the phone gives each question an ID, and the server passes it to Nohead as its [idempotency key](https://docs.nohead.io/guides/errors-and-retries). [`worker.ts`](worker.ts) takes 30 questions a minute from one address, as everyone on the venue's Wi-Fi shares one: change the number in [`wrangler.jsonc`](wrangler.jsonc).
 
 **It's drawn with native parts:** the phone's own tab bar and page transitions, and rich text as native text rather than a web page ([`rich-text.tsx`](src/mobile/rich-text.tsx)).
 

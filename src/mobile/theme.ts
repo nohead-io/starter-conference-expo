@@ -18,6 +18,9 @@ const dark: typeof light = {
 /** On an ink everything is printed in the darkest colour, in dark mode too, and changes in a darker magenta that reads on it. */
 export const onInk = { ...light, soft: darkest, change: "#7d004c" }
 
+/** On the dark block that holds the questions, in both modes. */
+export const onBlock = { ...dark, text: "#ffffff", soft: "#ffffff" }
+
 export const useColors = () => (useColorScheme() === "dark" ? dark : light)
 
 /** Cut from the website's Anek Latin, as phones can't vary a font's width: see assets/fonts/README.md. */

@@ -1,16 +1,24 @@
 import { Pressable, StyleSheet } from "react-native"
-import { Text } from "./text"
+import { Text, useSurface } from "./text"
 import { darkest, inks } from "./theme"
 
-export function Button({ children, onPress }: { children: string; onPress: () => void }) {
+interface Props {
+  children: string
+  onPress: () => void
+  busy?: boolean
+}
+
+export function Button({ children, onPress, busy }: Props) {
+  const { text, paper } = useSurface()
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityState={{ busy }}
       onPress={onPress}
-      style={({ pressed }) => [styles.button, pressed && styles.pressed]}
+      style={({ pressed }) => [styles.button, { backgroundColor: pressed ? inks.sea : text }]}
     >
       {({ pressed }) => (
-        <Text kind="strong" style={{ color: pressed ? darkest : "#fff" }}>
+        <Text kind="strong" style={{ color: pressed ? darkest : paper }}>
           {children}
         </Text>
       )}
@@ -24,7 +32,5 @@ const styles = StyleSheet.create({
     paddingHorizontal: 18,
     paddingTop: 14,
     paddingBottom: 11,
-    backgroundColor: darkest,
   },
-  pressed: { backgroundColor: inks.sea },
 })

@@ -6,16 +6,19 @@ import { daysOf, inkOf } from "@/lib/programme"
 import { site } from "@/lib/site"
 import { momentOf, useNow } from "./clock"
 import { useConference } from "./conference"
+import { Announcements, News } from "./announcements"
+import { useNews } from "./news"
 import { Head, ios, Printed, Screen, Stale } from "./screen"
 import { SessionRow } from "./sessions"
 import { useSaved } from "./bookmarks"
 import { Text } from "./text"
 import { gutter } from "./theme"
 
-/** What's on now and what's next. Before the conference and after it, its map instead. */
+/** What's on now, what's next, and what has been announced. Before the conference and after it, its map instead. */
 export default function Home() {
-  const { sessions } = useConference()
+  const { sessions, announcements } = useConference()
   const at = useNow()
+  const news = useNews(at)
   const today = date(at)
   const { on, next, started } = momentOf(sessions, at)
   const saved = useSaved()
@@ -42,6 +45,7 @@ export default function Home() {
         <Cover over={over} />
       )}
       <Stale />
+      <News announcements={news} />
       {on.map((session) => (
         <SessionRow key={session.id} session={session} />
       ))}
@@ -63,6 +67,7 @@ export default function Home() {
           ))}
         </>
       )}
+      <Announcements announcements={announcements} />
     </Screen>
   )
 }

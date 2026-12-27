@@ -1,18 +1,19 @@
 import { Image } from "expo-image"
 import { Stack, useLocalSearchParams } from "expo-router"
 import { StyleSheet, View } from "react-native"
-import type { Announcement } from "@/lib/content"
 import { longDate, time } from "@/lib/dates"
 import { daysOf, inkOf, isBreak, overlap } from "@/lib/programme"
 import { useConference } from "./conference"
+import { Notice } from "./announcements"
 import NotFound from "./not-found"
 import { pictureSource } from "./pictures"
+import { Questions } from "./questions"
 import { RichText } from "./rich-text"
 import { Save } from "./save"
 import { Printed, Screen } from "./screen"
 import { SessionRow } from "./sessions"
 import { Card } from "./speakers"
-import { Text, useSurface } from "./text"
+import { Text } from "./text"
 import { darkest, gutter, inks } from "./theme"
 
 export default function SessionScreen() {
@@ -29,7 +30,7 @@ export default function SessionScreen() {
     (other) => other !== session && !isBreak(other) && !other.cancelled && overlap(other, session)
   )
   return (
-    <Screen>
+    <Screen form>
       <Stack.Screen
         options={{
           headerStyle: { backgroundColor: inks[ink] },
@@ -69,7 +70,7 @@ export default function SessionScreen() {
           {room && <Text style={styles.directions}>{room.directions}</Text>}
         </View>
         {about.map((announcement) => (
-          <Notice key={announcement.number} {...announcement} />
+          <Notice key={announcement.id} announcement={announcement} />
         ))}
       </View>
       {session.image && (
@@ -93,6 +94,7 @@ export default function SessionScreen() {
           ))}
         </View>
       )}
+      <Questions session={session} />
       {sameTime.length > 0 && (
         <>
           <Text kind="headline" style={styles.heading}>
@@ -107,34 +109,12 @@ export default function SessionScreen() {
   )
 }
 
-/** An announcement about the session, with its number in the corner, as on the website. */
-function Notice({ number, title, body }: Pick<Announcement, "number" | "title" | "body">) {
-  const colors = useSurface()
-  return (
-    <View style={[styles.notice, { borderColor: colors.text }]}>
-      <Text kind="title" color="change" accessibilityRole="header">
-        {title}
-      </Text>
-      {body && <Text>{body}</Text>}
-      <Text
-        kind="poster"
-        color="change"
-        accessibilityRole="text"
-        accessibilityLabel={`Announcement number ${number}`}
-      >
-        {number}
-      </Text>
-    </View>
-  )
-}
-
 const styles = StyleSheet.create({
   head: { gap: 16, paddingTop: 10, paddingBottom: 18 },
   name: { fontSize: 58, lineHeight: 53, letterSpacing: -1.8 },
   cancelled: { textDecorationLine: "line-through" },
   facts: { gap: 20, paddingHorizontal: gutter, paddingVertical: 24 },
   directions: { marginTop: 6 },
-  notice: { gap: 10, paddingTop: 16, borderTopWidth: 2 },
   picture: { width: "100%", aspectRatio: 4 / 3 },
   body: { paddingHorizontal: gutter, paddingTop: 28 },
   speakers: { flexDirection: "row", flexWrap: "wrap", gap: 14, paddingHorizontal: gutter, paddingTop: 34 },

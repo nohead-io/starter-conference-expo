@@ -9,6 +9,7 @@ import type {
   SessionsData,
   SpeakersData,
 } from "../../nohead-types"
+import { canAsk } from "./questions"
 
 export interface Image {
   image_url: string
@@ -61,6 +62,9 @@ export interface Conference {
   speakers: Speaker[]
   rooms: Room[]
   announcements: Announcement[]
+  questions: Question[]
+  /** Whether the server can take questions: without NOHEAD_FORM_KEY, it can't. */
+  asking: boolean
 }
 
 export interface Question extends Pick<QuestionsData, "session" | "question" | "name"> {
@@ -229,16 +233,19 @@ export const readQuestions = () =>
   })
 
 export async function readConference(): Promise<Conference> {
-  const [sessions, speakers, rooms, announcements] = await Promise.all([
+  const [sessions, speakers, rooms, announcements, questions] = await Promise.all([
     readFullSessions(),
     readSpeakers(),
     readRooms(),
     readAnnouncements(),
+    readQuestions(),
   ])
   return {
     sessions,
     speakers,
     rooms,
     announcements,
+    questions,
+    asking: canAsk(),
   }
 }

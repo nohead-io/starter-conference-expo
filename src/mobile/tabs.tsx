@@ -1,9 +1,11 @@
 import { NativeTabs } from "expo-router/native-tabs"
 import { useState } from "react"
+import { useUnseen } from "./news"
 import { ios } from "./screen"
-import { darkest, inks, light, useColors } from "./theme"
+import { darkest, inks, light, onInk, useColors } from "./theme"
 
 export default function Tabs() {
+  const unseen = useUnseen()
   const [tab, setTab] = useState("index")
   // The programme is all ink, in dark mode too, and iOS's tab bar is glass: there it stays light, or its
   // labels would be white on yellow.
@@ -20,6 +22,7 @@ export default function Tabs() {
         selected: process.env.EXPO_OS === "android" ? darkest : colors.text,
       }}
       labelStyle={{ default: { color: colors.soft }, selected: { color: colors.text } }}
+      badgeBackgroundColor={onInk.change}
       labelVisibilityMode="labeled"
       screenListeners={({ route }) => ({ focus: () => setTab(route.name) })}
       unstable_nativeProps={{ colorScheme: inked ? "light" : "inherit" }}
@@ -27,6 +30,7 @@ export default function Tabs() {
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Icon sf={{ default: "clock", selected: "clock.fill" }} md="schedule" />
         <NativeTabs.Trigger.Label>Now</NativeTabs.Trigger.Label>
+        {unseen > 0 && <NativeTabs.Trigger.Badge>{String(unseen)}</NativeTabs.Trigger.Badge>}
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="programme/index">
         <NativeTabs.Trigger.Icon sf="list.bullet" md="view_agenda" />

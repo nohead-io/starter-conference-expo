@@ -34,7 +34,7 @@ Dates in the text: only real history has years, and Pauline, Joaquim and Olímpi
 
 - **A room change.** Change _Correct a chart by hand_ from the Drying Loft to the Stone Room, which is free then, and publish the announcement that says so.
 - **Announcements** for the two days are there unpublished. Publish one to see it arrive.
-- **Questions** wait unpublished. Four are published; of the other four, one names a family, which is why somebody reads them first.
+- **Questions** wait unpublished. Ask one from a session in the app, then publish it to see it there. Four are published; of the other four, one names a family, which is why somebody reads them first.
 - **Clashes** for saved sessions: Henrique and Marisol, Grace and Marisol, Abena and Katja, Joaquim and Katja, Aart and Amparo, Olímpia and Pauline, Pauline and the ladder.
 - **On now and next:** Friday at 14:30 has two sessions on, one about to start, and coffee after it.
 

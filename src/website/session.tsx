@@ -80,8 +80,8 @@ export default function SessionPage() {
       {questions.length > 0 && (
         <section className={styles.questions}>
           <h2>Questions</h2>
-          {questions.map(({ question, name }) => (
-            <blockquote key={question}>
+          {questions.map(({ id, question, name }) => (
+            <blockquote key={id}>
               <p>{question}</p>
               {name && <footer>{name}</footer>}
             </blockquote>
