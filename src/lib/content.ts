@@ -18,6 +18,13 @@ export interface Image {
   height: number
 }
 
+export interface Video {
+  media_url: string
+  alt: string
+  /** A frame of it. Null for the first seconds after its upload, and for one too long or too large to have one. */
+  poster: Image | null
+}
+
 export type Room = Pick<RoomsData, "name" | "slug" | "directions" | "order">
 
 export interface Speaker extends Pick<SpeakersData, "name" | "slug" | "role" | "bio" | "website"> {
@@ -52,8 +59,9 @@ export interface Announcement extends Pick<AnnouncementsData, "title" | "body" |
  */
 export interface RichText extends RichTextNode {
   content?: RichText[]
-  /** The picture itself, when the block is one: Nohead stores its ID, and `readFullSessions` adds this. */
+  /** The picture or the video itself, when the block is one: Nohead stores its ID, and `readFullSessions` adds this. */
   image?: Image | null
+  video?: Video | null
 }
 
 /** All of the conference, in one piece: the app keeps it on the phone, for when there's no signal. */
@@ -73,6 +81,7 @@ export interface Question extends Pick<QuestionsData, "session" | "question" | "
   id: string
 }
 
+type Media = Image & Pick<Nohead.Asset, "id" | "media_url" | "poster_url">
 type SpeakerRecord = NoheadRecord<SpeakersData, { photo: Image | null }>
 type SessionRecord = NoheadRecord<
   SessionsData<RichTextNode>,
@@ -80,7 +89,7 @@ type SessionRecord = NoheadRecord<
     room: NoheadRecord<RoomsData> | null
     speakers: SpeakerRecord[]
     image: Image | null
-    description?: (Image & { id: string })[]
+    description?: Media[]
   }
 >
 
@@ -114,14 +123,25 @@ function image(asset: Image | null | undefined): Image | null {
   return { image_url, alt: alt ?? "", width, height }
 }
 
-/** Rich text with its pictures in it. They only stand between its other blocks, not inside them. */
-function illustrated(text: RichText | undefined, assets: (Image & { id: string })[] = []) {
+/** A video's address, and its poster as an image: the asset's width and height are the poster's. */
+function video({ media_url, poster_url, ...asset }: Media): Video | null {
+  if (!media_url) return null
+  return {
+    media_url,
+    alt: asset.alt ?? "",
+    poster: poster_url ? image({ ...asset, image_url: poster_url }) : null,
+  }
+}
+
+/** Rich text with its pictures and videos in it. They only stand between its other blocks, not inside them. */
+function illustrated(text: RichText | undefined, assets: Media[] = []) {
   if (!text) return null
   const content = text.content?.map((node) => {
-    if (node.type !== "image") return node
-    const found = image(assets.find(({ id }) => id === node.attrs?.asset_id))
+    const asset = assets.find(({ id }) => id === node.attrs?.asset_id)
+    if (!asset) return node
     // Its alt text here, not the asset's: empty means it's decorative.
-    return { ...node, image: found && { ...found, alt: node.attrs?.alt ?? "" } }
+    const shown = { ...asset, alt: node.attrs?.alt ?? "" }
+    return node.type === "video" ? { ...node, video: video(shown) } : { ...node, image: image(shown) }
   })
   return { ...text, content }
 }

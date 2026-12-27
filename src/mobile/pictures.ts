@@ -30,7 +30,10 @@ export async function keepPictures({ sessions, speakers }: Conference) {
     ...speakers.flatMap(({ photo }) => (photo ? portraitUrl(photo) : [])),
     ...sessions.flatMap(({ image, description }) => [
       ...(image ? [pictureUrl(image)] : []),
-      ...(description?.content?.flatMap((node) => (node.image ? pictureUrl(node.image) : [])) ?? []),
+      ...(description?.content?.flatMap((node) => {
+        const picture = node.image ?? node.video?.poster
+        return picture ? pictureUrl(picture) : []
+      }) ?? []),
     ]),
   ]
   try {

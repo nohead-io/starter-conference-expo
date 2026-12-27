@@ -2,8 +2,9 @@ import { Image } from "expo-image"
 import { Link, type Href } from "expo-router"
 import type { ReactNode } from "react"
 import { ScrollView, StyleSheet, Text as NativeText, View } from "react-native"
-import type { RichText as Node } from "@/lib/content"
+import type { RichText as Node, Video as Media } from "@/lib/content"
 import { pictureSource } from "./pictures"
+import { Tap } from "./tap"
 import { Text, useSurface } from "./text"
 
 /** Rich text from Nohead, drawn with the phone's own text: every block and mark its editor has. */
@@ -71,6 +72,8 @@ function Block({ node }: { node: Node }) {
           accessibilityLabel={node.image.alt}
         />
       ) : null
+    case "video":
+      return node.video ? <Video video={node.video} /> : null
     case "horizontalRule":
       return <View style={[styles.rule, { borderColor: text }]} />
     case "table":
@@ -86,6 +89,24 @@ function Block({ node }: { node: Node }) {
     default:
       return node.content ? <Blocks nodes={node.content} /> : null
   }
+}
+
+/** A video's poster, if it has one, over a button like the app's others. It opens in the browser, which plays it. */
+function Video({ video: { media_url, alt, poster } }: { video: Media }) {
+  const { text, paper } = useSurface()
+  return (
+    <Tap href={media_url as Href} accessibilityLabel={alt ? `Play video: ${alt}` : "Play video"}>
+      {poster && (
+        <Image
+          source={pictureSource(poster)}
+          style={{ width: "100%", aspectRatio: poster.width / poster.height }}
+        />
+      )}
+      <Text kind="strong" style={[styles.play, { backgroundColor: text, color: paper }]}>
+        Play video
+      </Text>
+    </Tap>
+  )
 }
 
 /** Text with its marks, inside a block's own text. */
@@ -123,6 +144,7 @@ const styles = StyleSheet.create({
   item: { flexDirection: "row", gap: 12, marginBottom: -7, paddingTop: 10, borderTopWidth: 2 },
   quote: { paddingLeft: 14, borderLeftWidth: 4 },
   code: { fontFamily: process.env.EXPO_OS === "ios" ? "Menlo" : "monospace", fontSize: 15 },
+  play: { alignSelf: "flex-start", paddingHorizontal: 18, paddingTop: 14, paddingBottom: 11 },
   rule: { borderTopWidth: 2 },
   row: { flexDirection: "row", gap: 12, marginBottom: -7, paddingTop: 10, borderTopWidth: 1 },
   bold: { fontFamily: "AnekLatin-TextBold" },

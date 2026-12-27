@@ -153,7 +153,7 @@ pnpm wrangler secret put NOHEAD_FORM_KEY
 
 **A question goes through your server.** The app sends it to [`/api/questions`](<src/app/api/questions+api.ts>), which creates an unpublished record in Nohead, and Nohead checks its fields. What someone has written stays on the phone until it's sent ([`drafts.ts`](src/mobile/drafts.ts)). If the answer gets lost on the way, sending it again within a day doesn't ask it twice: the phone gives each question an ID, and the server passes it to Nohead as its [idempotency key](https://docs.nohead.io/guides/errors-and-retries). [`worker.ts`](worker.ts) takes 30 questions a minute from one address, as everyone on the venue's Wi-Fi shares one: change the number in [`wrangler.jsonc`](wrangler.jsonc).
 
-**It's drawn with native parts:** the phone's own tab bar and page transitions, and rich text as native text rather than a web page ([`rich-text.tsx`](src/mobile/rich-text.tsx)).
+**It's drawn with native parts:** the phone's own tab bar and page transitions, and rich text as native text rather than a web page ([`rich-text.tsx`](src/mobile/rich-text.tsx)). A video in it shows as its poster and opens in the phone's browser, so it needs a connection.
 
 ## Building the app
 

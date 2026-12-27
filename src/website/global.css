@@ -92,11 +92,13 @@ main:focus {
   outline: none;
 }
 img,
-svg {
+svg,
+video {
   display: block;
   max-width: 100%;
 }
-img {
+img,
+video {
   height: auto;
 }
 h1,
