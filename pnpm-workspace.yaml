@@ -2,3 +2,7 @@
 allowBuilds:
   esbuild: false
   workerd: false
+overrides:
+  # Expo's fingerprint tool asks for minimatch 10, whose fixes are only in 11.
+  # Drop once it moves.
+  "@expo/fingerprint>minimatch": ^11.0.18
