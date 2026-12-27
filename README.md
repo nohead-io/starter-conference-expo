@@ -14,11 +14,13 @@ The website is live at [starter-conference.nohead.io](https://starter-conference
 - **A page for each session:** its description, written as rich text and read as HTML, its speakers, what else is on at the same time, and the questions your team has published.
 - **Changes in plain sight:** an announcement about a session shows on its page and in the programme, numbered in the order they came, and a cancelled session is struck through instead of disappearing.
 - **The speakers**, on a page of their own and one for each, coloured by the day they speak.
-- **The venue and an about page**, [`venue.tsx`](src/website/venue.tsx) and [`about.tsx`](src/website/about.tsx). They're written in code, since they're your own to tell. For your conference, start with [`site.ts`](src/lib/site.ts), which has the name, the address and the tickets, then rewrite these two, [`home.tsx`](src/website/home.tsx), the notes in [`programme.tsx`](src/website/programme.tsx), the footer in [`layout.tsx`](src/website/layout.tsx) and the name in [`lockup.tsx`](src/website/lockup.tsx).
+- **The venue and an about page**, [`venue.tsx`](src/website/venue.tsx) and [`about.tsx`](src/website/about.tsx). They're written in code, since they're your own to tell.
 - **Ready to be found and shared:** a sitemap, `robots.txt`, the conference and its sessions as structured data, and a share image on every page: a session's picture, a speaker's portrait, and [`public/images/share.jpg`](public/images/share.jpg) elsewhere.
 - **No JavaScript to download:** the pages are HTML and CSS ([below](#how-the-website-works)).
 
 ## What the app shows
+
+![Four of the app's screens: what's on now and next, Saturday's programme with its search, a talk with its time and room, and two saved sessions that say they overlap](.github/app.webp)
 
 - **Now:** what's on, what starts next, and what you saved for later. Before the conference it's the cover, and the first session.
 - **The programme**, a day at a time, with a search of its titles, speakers and rooms that doesn't mind accents or a missing signal.
@@ -27,8 +29,6 @@ The website is live at [starter-conference.nohead.io](https://starter-conference
 - **Questions:** anyone can ask the speakers of a session one, until it's over. Your team reads it first, and publishing it shows it with the session, in the app and on the website.
 - **The speakers and the venue**, and a page for each session and speaker, with the same changes and cancellations as the website.
 - **All of it offline** ([below](#how-the-app-works)). It follows the phone's dark mode and text size.
-
-For your conference, change the name, the `slug`, the `scheme`, the icons and the two `example.` identifiers in [`app.json`](app.json), the inks in [`theme.ts`](src/mobile/theme.ts), the venue in [`venue.tsx`](src/mobile/venue.tsx) and the cover in [`home.tsx`](src/mobile/home.tsx). The name inside the app, its tagline, the venue's name, the city and the email address come from [`site.ts`](src/lib/site.ts), as on the website.
 
 ## Where the content comes from
 
@@ -76,9 +76,41 @@ It creates what's missing and leaves what's already there alone, so running it a
 The server reads two keys from your Nohead project, set in `.env` (copy [`.env.example`](.env.example)). Neither is in the app, which reads the content from your website and sends questions to it:
 
 - **`NOHEAD_API_KEY`**, an [API key](https://docs.nohead.io/guides/api-keys) of its own: in the web app, under **API keys**, create one with **Published records only** on and the **Read records** and **Read assets** scopes.
-- **`NOHEAD_FORM_KEY`**, a second API key, for the questions attendees send: with only the **Write and publish records** scope, and **Published records only** off (such a key can't write). It can't read anything, but it can change and publish any record, so keep it on the server, which picks the fields it sets: someone can only send a question. Without this key, the app leaves the form out.
+- **`NOHEAD_FORM_KEY`**, a second API key, for the questions attendees send: with only the **Write and publish records** scope, and **Published records only** off (such a key can't write). It can't read anything, but it can change and publish any record, so keep it on the server, which picks the fields it sets: someone can only send a question. Without this key, the app leaves the form out: to close the form, run `pnpm wrangler secret delete NOHEAD_FORM_KEY`. Each question is a record, read or not, and counts toward your [plan](https://docs.nohead.io/guides/plans-and-usage).
 
 The site's address, such as `https://example.com`, goes in [`wrangler.jsonc`](wrangler.jsonc) as `SITE_URL`, for its canonical links, sitemap and default share image. It can wait until you know it: without it, the pages leave out the canonical links and that image.
+
+## Development
+
+It needs Node 26 or newer, [pnpm](https://pnpm.io), and the project and `.env` from the sections above.
+
+```bash
+pnpm dev             # the website, at http://localhost:8081
+pnpm ios             # the app, in the iOS Simulator
+pnpm android         # the app, in an Android emulator
+pnpm check           # types
+pnpm lint            # ESLint
+pnpm format          # Prettier
+```
+
+`pnpm preview` builds the site and runs it at `http://localhost:8787` on the Workers runtime, as it's deployed, apart from the edge cache.
+
+While you work on it, the app opens in [Expo Go](https://expo.dev/go) and reads its content through your own computer. To see it as it is during the conference, start it with a time from your programme to pretend it is:
+
+```bash
+EXPO_PUBLIC_NOW=2027-05-14T10:50+01:00 pnpm ios
+```
+
+## Make it your own
+
+The programme, the speakers, the rooms and the announcements are content: change them in Nohead. The rest of the demo is in these places, and a comment, "For your own conference, take this out", marks what's only about the demo.
+
+- **The words:** [`site.ts`](src/lib/site.ts) has the name, the tagline, the venue, the email address and the tickets, for the website and the app. Then rewrite what's told in code: [`home.tsx`](src/website/home.tsx), [`venue.tsx`](src/website/venue.tsx), [`about.tsx`](src/website/about.tsx), the notes in [`programme.tsx`](src/website/programme.tsx) and [`not-found.tsx`](src/website/not-found.tsx) on the website, and [`venue.tsx`](src/mobile/venue.tsx) and the cover in [`home.tsx`](src/mobile/home.tsx) in the app.
+- **The large name:** [`lockup.tsx`](src/website/lockup.tsx) has its two words, and [`lockup.module.css`](src/website/lockup.module.css) the size of each.
+- **The colours:** [`global.css`](src/website/global.css) for the website, with the magentas of its timetable in [`programme.module.css`](src/website/programme.module.css), [`theme.ts`](src/mobile/theme.ts) for the app, and the few in `app.json` and in the error page at the end of [`worker.ts`](worker.ts).
+- **The pictures:** `public/images`, `public/apple-touch-icon.png`, the icons and the cover in `assets`, and the map in [`chart.tsx`](src/website/chart.tsx).
+- **The names and addresses:** in [`app.json`](app.json) the name, the `slug`, the `scheme`, the two `example.` identifiers and the `origin`, and the Worker's name in [`wrangler.jsonc`](wrangler.jsonc).
+- **The time zone:** in the schema and in [`dates.ts`](src/lib/dates.ts) ([above](#the-content-model)).
 
 ## Deploying to Cloudflare Workers
 
@@ -107,7 +139,9 @@ pnpm wrangler secret put NOHEAD_FORM_KEY
 
 **Expo renders each page on the server.** A file in [`src/app`](src/app) is a route: its `loader` reads the content, and the page it names, in [`src/website`](src/website), turns it into HTML. Keep every read from Nohead in a loader or an API route: anything a component imports can end up in the browser.
 
-**A change shows within a minute and a half.** Cloudflare keeps each page at its edge for 30 seconds, then goes on showing it for up to 30 more while it fetches a new one ([`worker.ts`](worker.ts)). The Worker also remembers what it reads from Nohead for 30 seconds ([`content.ts`](src/lib/content.ts)). There's nothing to rebuild and no webhook to set up for the website. If Nohead can't be reached, visitors go on seeing the last good page.
+**A change shows within a minute and a half.** Cloudflare keeps each page at its edge for 30 seconds, then goes on showing it for up to 30 more while it fetches a new one ([`worker.ts`](worker.ts)). There's nothing to rebuild and no webhook to set up for the website. If Nohead can't be reached, visitors go on seeing the last good page.
+
+**The pages share what they read.** The Worker remembers each list it reads from Nohead for 30 seconds ([`content.ts`](src/lib/content.ts)), so the whole site and the app take about twelve requests a minute while people visit, instead of several for each page. It's a few more when a lot of people come at the same moment, or when Cloudflare runs several Workers, each with a memory of its own. Every request counts toward your [plan](https://docs.nohead.io/guides/plans-and-usage): for fewer, make the times longer in both files.
 
 **Visitors download no JavaScript.** Nothing on these pages needs it, and React and Expo's router would add about 300 KB to each first visit. [`+html.tsx`](src/app/+html.tsx) leaves their scripts out of what's deployed, while `pnpm dev` keeps them, for Fast Refresh. If you add something interactive, set `hydrate` to `true` in that file, and take out the line in `worker.ts` that drops Expo's own script.
 
@@ -123,7 +157,7 @@ pnpm wrangler secret put NOHEAD_FORM_KEY
 
 ## Building the app
 
-Deploy the website first, since the app reads from it, and put its address in [`app.json`](app.json) as `origin`. Then build the app with [EAS Build](https://docs.expo.dev/build/introduction/), or on your own computer with Xcode or Android Studio:
+The app reads from the website whose address is in [`app.json`](app.json) as `origin`. That's the live demo until you change it, so you can try the app on a simulator before you have a project or a key. For your own conference, deploy the website first and put its address there. Build the app with [EAS Build](https://docs.expo.dev/build/introduction/), or on your own computer with Xcode or Android Studio:
 
 ```bash
 pnpm expo run:ios --configuration Release
@@ -158,28 +192,6 @@ They go through [Expo's push service](https://docs.expo.dev/push-notifications/o
 To turn push notifications off again, delete the webhook in Nohead and run `pnpm wrangler secret delete NOHEAD_WEBHOOK_SECRET`.
 
 Anyone who knows a phone's address could send to it through Expo, so Expo suggests turning on [enhanced security](https://docs.expo.dev/push-notifications/sending-notifications/#additional-security). If you do, save the access token as `EXPO_ACCESS_TOKEN`, with `pnpm wrangler secret put`.
-
-## Development
-
-It needs Node 26 or newer and [pnpm](https://pnpm.io).
-
-```bash
-pnpm install
-pnpm dev             # the website, at http://localhost:8081
-pnpm ios             # the app, in the iOS Simulator
-pnpm android         # the app, in an Android emulator
-pnpm check           # types
-pnpm lint            # ESLint
-pnpm format          # Prettier
-```
-
-`pnpm preview` builds the site and runs it at `http://localhost:8787` on the Workers runtime, as it's deployed, apart from the edge cache.
-
-While you work on it, the app opens in [Expo Go](https://expo.dev/go) and reads its content through your own computer. To see it as it is during the conference, start it with a time from your programme to pretend it is:
-
-```bash
-EXPO_PUBLIC_NOW=2027-05-14T10:50+01:00 pnpm ios
-```
 
 ## Credits
 
