@@ -3,6 +3,7 @@ import type { Announcement } from "@/lib/content"
 import { longDate, time } from "@/lib/dates"
 import { isBreak } from "@/lib/programme"
 import { useConference } from "./conference"
+import { Notify, useCanNotify } from "./push"
 import { Tap } from "./tap"
 import { Text, useSurface } from "./text"
 import { gutter } from "./theme"
@@ -42,12 +43,14 @@ export function News({ announcements }: { announcements: Announcement[] }) {
 
 /** Every announcement, the newest first. */
 export function Announcements({ announcements }: { announcements: Announcement[] }) {
-  if (!announcements.length) return null
+  const canNotify = useCanNotify()
+  if (!announcements.length && !canNotify) return null
   return (
     <>
       <Text kind="headline" style={styles.heading}>
         Announcements
       </Text>
+      {canNotify && <Notify />}
       {announcements.toReversed().map((announcement) => (
         <Row key={announcement.id} announcement={announcement} />
       ))}

@@ -22,6 +22,14 @@
   // copy of the Worker keeps its own count, so the limit is approximate. Don't
   // add `placement`: it spreads visitors over so many copies that nobody is
   // refused.
-  "ratelimits": [{ "name": "WRITES", "namespace_id": "927", "simple": { "limit": 30, "period": 60 } }],
+  "ratelimits": [
+    { "name": "WRITES", "namespace_id": "927", "simple": { "limit": 30, "period": 60 } },
+    // And how many phones can ask for push notifications.
+    { "name": "PHONES", "namespace_id": "928", "simple": { "limit": 300, "period": 60 } },
+  ],
+  // To turn push notifications on, uncomment the next two lines (README.md), and
+  // then leave them in: Cloudflare won't deploy the Worker without them again.
+  // "durable_objects": { "bindings": [{ "name": "PUSH", "class_name": "Push" }] },
+  // "exports": { "Push": { "type": "durable-object", "storage": "sqlite" } },
   "observability": { "enabled": true },
 }

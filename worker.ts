@@ -1,6 +1,9 @@
 // The Cloudflare Worker that renders the website: it runs what `expo export`
 // put in dist/server, and says how long Cloudflare may keep each page.
 import { createRequestHandler } from "expo-server/adapter/workerd"
+import { push, type PushEnv } from "./push"
+
+export { Push } from "./push"
 
 const render = createRequestHandler({ build: "." })
 // Loads the pages when the Worker starts, not during someone's first request.
@@ -14,14 +17,17 @@ await render.preload()
  */
 const EDGE = "max-age=30, stale-while-revalidate=30"
 
-type Env = Parameters<typeof render>[1] & {
-  /** The rate limit in wrangler.jsonc. */
-  WRITES: { limit(options: { key: string }): Promise<{ success: boolean }> }
-}
+type Env = Parameters<typeof render>[1] &
+  PushEnv & {
+    /** The rate limit in wrangler.jsonc. */
+    WRITES: { limit(options: { key: string }): Promise<{ success: boolean }> }
+  }
 type Context = Parameters<typeof render>[2]
 
 export default {
   async fetch(request: Request, env: Env, ctx: Context): Promise<Response> {
+    if (new URL(request.url).pathname.startsWith("/api/push")) return push(request, env)
+
     const read = request.method === "GET" || request.method === "HEAD"
     if (!read) {
       const { success } = await env.WRITES.limit({ key: request.headers.get("CF-Connecting-IP") ?? "" })

@@ -5,5 +5,5 @@
     "noUncheckedIndexedAccess": true,
     "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["src", "worker.ts", ".expo/types/**/*.ts", "expo-env.d.ts"]
+  "include": ["src", "worker.ts", "cloudflare.d.ts", ".expo/types/**/*.ts", "expo-env.d.ts"]
 }

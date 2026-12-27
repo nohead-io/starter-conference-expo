@@ -23,7 +23,7 @@ The website is live at [starter-conference.nohead.io](https://starter-conference
 - **Now:** what's on, what starts next, and what you saved for later. Before the conference it's the cover, and the first session.
 - **The programme**, a day at a time, with a search of its titles, speakers and rooms that doesn't mind accents or a missing signal.
 - **Saved sessions**, kept on the phone, without an account. Two that overlap say so.
-- **Announcements**, on the first tab, with a badge when there's a new one. One about a session opens it.
+- **Announcements**, on the first tab, with a badge when there's a new one. One about a session opens it. They can also come as [push notifications](#push-notifications), once you've set those up.
 - **Questions:** anyone can ask the speakers of a session one, until it's over. Your team reads it first, and publishing it shows it with the session, in the app and on the website.
 - **The speakers and the venue**, and a page for each session and speaker, with the same changes and cancellations as the website.
 - **All of it offline** ([below](#how-the-app-works)). It follows the phone's dark mode and text size.
@@ -107,7 +107,7 @@ pnpm wrangler secret put NOHEAD_FORM_KEY
 
 **Expo renders each page on the server.** A file in [`src/app`](src/app) is a route: its `loader` reads the content, and the page it names, in [`src/website`](src/website), turns it into HTML. Keep every read from Nohead in a loader or an API route: anything a component imports can end up in the browser.
 
-**A change shows within a minute and a half.** Cloudflare keeps each page at its edge for 30 seconds, then goes on showing it for up to 30 more while it fetches a new one ([`worker.ts`](worker.ts)). The Worker also remembers what it reads from Nohead for 30 seconds ([`content.ts`](src/lib/content.ts)). There's nothing to rebuild and no webhook to set up. If Nohead can't be reached, visitors go on seeing the last good page.
+**A change shows within a minute and a half.** Cloudflare keeps each page at its edge for 30 seconds, then goes on showing it for up to 30 more while it fetches a new one ([`worker.ts`](worker.ts)). The Worker also remembers what it reads from Nohead for 30 seconds ([`content.ts`](src/lib/content.ts)). There's nothing to rebuild and no webhook to set up for the website. If Nohead can't be reached, visitors go on seeing the last good page.
 
 **Visitors download no JavaScript.** Nothing on these pages needs it, and React and Expo's router would add about 300 KB to each first visit. [`+html.tsx`](src/app/+html.tsx) leaves their scripts out of what's deployed, while `pnpm dev` keeps them, for Fast Refresh. If you add something interactive, set `hydrate` to `true` in that file, and take out the line in `worker.ts` that drops Expo's own script.
 
@@ -130,9 +130,34 @@ pnpm expo run:ios --configuration Release
 pnpm expo run:android --variant release
 ```
 
-The first build makes `ios/` and `android/` from `app.json`. After a change to `app.json`, run `pnpm expo prebuild` to make them again.
+The first build makes `ios/` and `android/` from `app.json`. After a change to `app.json`, run `pnpm expo prebuild` to make them again. EAS Build asks whether to set up push notifications: answer no, unless you want [them](#push-notifications).
 
 Change `KEY` in [`conference.ts`](src/mobile/conference.ts) if you change what `/api/conference` answers, and keep what older versions of the app read from it: people update when they like.
+
+## Push notifications
+
+They're optional, and off until you set them up. Then the app offers them above the announcements, and publishing an announcement sends it to the phones that said yes. Someone who taps it lands on the session it's about, or on the announcements. Editing an announcement doesn't send it again, and neither does publishing it a second time.
+
+They go through [Expo's push service](https://docs.expo.dev/push-notifications/overview/), so you need an Expo account, a Firebase project for Android, and a paid Apple Developer account for iOS. Deploy the website and seed the content first: the seed publishes announcements too.
+
+1. **Connect the app to Expo.** `pnpm dlx eas-cli init` creates a project there and writes its ID in [`app.json`](app.json), and `pnpm dlx eas-cli build:configure` makes the `eas.json` that the next step needs, even if you build the app yourself.
+2. **Give Expo the credentials to send with.** For Android, follow [Expo's guide to FCM](https://docs.expo.dev/push-notifications/fcm-credentials/): it ends with a `google-services.json` in this folder, named in `app.json` as `android.googleServicesFile`, and a service account key uploaded to Expo. That key is a secret: [`.gitignore`](.gitignore) leaves out the name Firebase gives it. For iOS, set `enableRemoteNotifications` to `true` in `app.json`, and make a push key with `pnpm dlx eas-cli credentials`.
+3. **Give the Worker somewhere to keep the phones.** Uncomment the two lines for `PUSH` in [`wrangler.jsonc`](wrangler.jsonc), then build and deploy again.
+4. **Have Nohead call the Worker.** In the web app, under **Webhooks**, create one for `https://example.com/api/push/announcements`, with your own address, and only the `record.published` event. Then save its signing secret:
+
+   ```bash
+   pnpm wrangler secret put NOHEAD_WEBHOOK_SECRET
+   ```
+
+   **Send test event** should now show a 200.
+
+5. **Build the app again** ([above](#building-the-app)) and open it on a phone: for an iPhone, add `--device` to the command. Expo Go can't receive push notifications, and neither can an Android emulator without Google Play.
+
+[`push.ts`](push.ts) is the server's half and [`src/mobile/push.tsx`](src/mobile/push.tsx) the app's. The phones' addresses are kept in a [Durable Object](https://developers.cloudflare.com/durable-objects/), a small database beside the Worker that's part of Cloudflare's free plan, and an address goes when Expo says its app is gone. If Expo can't be reached, Nohead calls again within the hour, and only the phones that missed it are sent the announcement. The webhook's deliveries in Nohead say how many phones it went to. What Expo couldn't deliver, such as for a wrong credential, is in the Worker's log about 15 minutes later.
+
+To turn push notifications off again, delete the webhook in Nohead and run `pnpm wrangler secret delete NOHEAD_WEBHOOK_SECRET`.
+
+Anyone who knows a phone's address could send to it through Expo, so Expo suggests turning on [enhanced security](https://docs.expo.dev/push-notifications/sending-notifications/#additional-security). If you do, save the access token as `EXPO_ACCESS_TOKEN`, with `pnpm wrangler secret put`.
 
 ## Development
 

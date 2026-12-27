@@ -122,7 +122,7 @@ collections:
       title:
         type: text
         required: true
-        description: "Publishing sends it to attendees' phones. To fix a mistake, edit it: that doesn't send it again."
+        description: "With push notifications set up, publishing it sends it to attendees' phones, once. To fix a mistake, edit it: that doesn't send it again."
         max_length: 80
       body:
         type: long_text

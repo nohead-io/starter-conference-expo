@@ -30,11 +30,26 @@ let triedAt = 0
 /** Reads the conference again. Whatever happens, the copy on the phone stays usable. */
 export const refresh = () => (running ??= read().finally(() => (running = undefined)))
 
+/** The last announcement a notification came for. */
+let latest: string | undefined
+
+/**
+ * Reads the conference with an announcement that has just been published. It
+ * asks at another address, as Cloudflare may still have a copy from before it.
+ */
+export async function refreshAfter(announcement: string) {
+  if (latest === announcement) return
+  latest = announcement
+  await running
+  await refresh()
+}
+
 async function read() {
   triedAt = Date.now()
   try {
     // The app's own server, which holds the Nohead key: app.json's `origin`, or your computer in development.
-    const response = await fetch("/api/conference", { signal: AbortSignal.timeout(15_000) })
+    const address = latest ? `/api/conference?after=${encodeURIComponent(latest)}` : "/api/conference"
+    const response = await fetch(address, { signal: AbortSignal.timeout(15_000) })
     if (!response.ok) throw new Error(`The server answered ${response.status}.`)
     const conference: Conference = await response.json()
     // A Wi-Fi network's sign-in page can answer in the server's place.

@@ -44,6 +44,14 @@
       ],
       "expo-font",
       "expo-image",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon-notification.png",
+          "color": "#08322b",
+          "enableRemoteNotifications": false
+        }
+      ],
       "expo-sqlite",
       "expo-status-bar"
     ],

@@ -8,4 +8,7 @@ dist/
 expo-env.d.ts
 .env*
 !.env.example
+# The keys that send push notifications.
+*-firebase-adminsdk-*.json
+*.p8
 .DS_Store

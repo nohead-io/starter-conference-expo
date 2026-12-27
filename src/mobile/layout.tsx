@@ -7,6 +7,7 @@ import { ActivityIndicator, StyleSheet, useColorScheme, View } from "react-nativ
 import { site } from "@/lib/site"
 import { Button } from "./button"
 import { refresh, useCopy, useFreshConference } from "./conference"
+import { Notifications } from "./push"
 import { OnInk, Text } from "./text"
 import { darkest, fonts, gutter, inks, useColors } from "./theme"
 
@@ -44,6 +45,7 @@ export default function Layout() {
       >
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
       </Stack>
+      <Notifications />
     </ThemeProvider>
   )
 }

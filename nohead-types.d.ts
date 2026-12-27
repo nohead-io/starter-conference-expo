@@ -64,7 +64,7 @@ export interface RoomsData {
 
 /** Announcements: News for attendees, newest first. */
 export interface AnnouncementsData {
-  /** Title: Publishing sends it to attendees' phones. To fix a mistake, edit it: that doesn't send it again. */
+  /** Title: With push notifications set up, publishing it sends it to attendees' phones, once. To fix a mistake, edit it: that doesn't send it again. */
   title: string
   /** Body */
   body?: string

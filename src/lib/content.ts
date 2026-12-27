@@ -65,6 +65,8 @@ export interface Conference {
   questions: Question[]
   /** Whether the server can take questions: without NOHEAD_FORM_KEY, it can't. */
   asking: boolean
+  /** Whether it can send push notifications (push.ts). */
+  notifying: boolean
 }
 
 export interface Question extends Pick<QuestionsData, "session" | "question" | "name"> {
@@ -232,7 +234,10 @@ export const readQuestions = () =>
     return records.map(({ id, data: { session, question, name } }) => ({ id, session, question, name }))
   })
 
-export async function readConference(): Promise<Conference> {
+/** `news` says that a phone asks because something has just changed, so what was read before doesn't do. */
+export async function readConference(news: boolean): Promise<Conference> {
+  const notifying = Boolean(process.env.NOHEAD_WEBHOOK_SECRET)
+  if (news && notifying) recent.clear()
   const [sessions, speakers, rooms, announcements, questions] = await Promise.all([
     readFullSessions(),
     readSpeakers(),
@@ -247,5 +252,6 @@ export async function readConference(): Promise<Conference> {
     announcements,
     questions,
     asking: canAsk(),
+    notifying,
   }
 }
