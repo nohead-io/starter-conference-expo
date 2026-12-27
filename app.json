@@ -4,6 +4,22 @@
     "slug": "small-corrections",
     "scheme": "smallcorrections",
     "version": "1.0.0",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#ffc61e",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "example.smallcorrections",
+      "supportsTablet": true,
+      "infoPlist": { "UIViewControllerBasedStatusBarAppearance": false }
+    },
+    "android": {
+      "package": "example.smallcorrections",
+      "adaptiveIcon": {
+        "backgroundColor": "#ffc61e",
+        "foregroundImage": "./assets/icon-android.png",
+        "monochromeImage": "./assets/icon-android-mono.png"
+      }
+    },
     "web": {
       "output": "server",
       "favicon": "./assets/favicon.png"
@@ -12,6 +28,7 @@
       [
         "expo-router",
         {
+          "origin": "https://starter-conference.nohead.io",
           "sitemap": false,
           "asyncRoutes": { "web": false },
           "headers": {
@@ -20,7 +37,15 @@
             "X-Frame-Options": "DENY"
           }
         }
-      ]
+      ],
+      [
+        "expo-splash-screen",
+        { "image": "./assets/splash.png", "imageWidth": 200, "backgroundColor": "#ffc61e" }
+      ],
+      "expo-font",
+      "expo-image",
+      "expo-sqlite",
+      "expo-status-bar"
     ],
     "experiments": { "typedRoutes": true }
   }

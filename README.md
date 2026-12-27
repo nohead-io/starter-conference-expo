@@ -2,13 +2,13 @@
 
 ![The home page of Small Corrections: the conference's name in heavy dark green letters over an old map of Porto, its land printed in yellow and its water in sea green, with the dates and the venue underneath](.github/preview.webp)
 
-A conference's website built with [Expo](https://expo.dev) on [Cloudflare Workers](https://workers.cloudflare.com), for content kept in [Nohead](https://nohead.io): the programme, its speakers, its rooms, and what has changed since it was printed. Copy it, connect it to your own Nohead project, and replace the conference with your own.
+A conference's website and its attendees' app in one [Expo](https://expo.dev) project, with the website on [Cloudflare Workers](https://workers.cloudflare.com) and the app on iOS and Android, for content kept in [Nohead](https://nohead.io): the programme, its speakers, its rooms, and what has changed since it was printed. Copy it, connect it to your own Nohead project, and replace the conference with your own.
 
 The demo is Small Corrections, two days in Porto about maps in use and the people who keep them right. The history in it is real; the conference, its venue and its speakers are invented.
 
-> The attendees' app comes next, in this same project: the content model and the demo already hold what it needs. So far this is the website.
+The website is live at [starter-conference.nohead.io](https://starter-conference.nohead.io).
 
-## What it shows
+## What the website shows
 
 - **The programme as a timetable**, one for each day: a column for each room and a row for the time, so a long workshop is a tall box and two sessions at once stand side by side. On a phone it's a list, with a bar beside the sessions that overlap. The rooms, the days and the hours all come from the content.
 - **A page for each session:** its description, written as rich text and read as HTML, its speakers, what else is on at the same time, and the questions your team has published.
@@ -18,7 +18,19 @@ The demo is Small Corrections, two days in Porto about maps in use and the peopl
 - **Ready to be found and shared:** a sitemap, `robots.txt`, the conference and its sessions as structured data, and a share image on every page: a session's picture, a speaker's portrait, and [`public/images/share.jpg`](public/images/share.jpg) elsewhere.
 - **No JavaScript to download:** the pages are HTML and CSS ([below](#how-the-website-works)).
 
-The site reads its content from Nohead in one place, [`src/lib/content.ts`](src/lib/content.ts), with [`@nohead/sdk`](https://github.com/nohead-io/nohead-typescript), and shows images through Nohead's [image CDN](https://docs.nohead.io/guides/images), which resizes them for each place they appear.
+## What the app shows
+
+- **Now:** what's on, what starts next, and what you saved for later. Before the conference it's the cover, and the first session.
+- **The programme**, a day at a time, with a search of its titles, speakers and rooms that doesn't mind accents or a missing signal.
+- **Saved sessions**, kept on the phone, without an account. Two that overlap say so.
+- **The speakers and the venue**, and a page for each session and speaker, with the same changes and cancellations as the website.
+- **All of it offline** ([below](#how-the-app-works)). It follows the phone's dark mode and text size.
+
+For your conference, change the name, the `slug`, the `scheme`, the icons and the two `example.` identifiers in [`app.json`](app.json), the inks in [`theme.ts`](src/mobile/theme.ts), the venue in [`venue.tsx`](src/mobile/venue.tsx) and the cover in [`home.tsx`](src/mobile/home.tsx). The name inside the app, its tagline, the venue's name, the city and the email address come from [`site.ts`](src/lib/site.ts), as on the website.
+
+## Where the content comes from
+
+Both read their content from Nohead in one place, [`src/lib/content.ts`](src/lib/content.ts), with [`@nohead/sdk`](https://github.com/nohead-io/nohead-typescript), and show images through Nohead's [image CDN](https://docs.nohead.io/guides/images), which resizes them for each place they appear.
 
 ## The content model
 
@@ -59,9 +71,9 @@ It creates what's missing and leaves what's already there alone, so running it a
 
 ## Keys
 
-The website needs one key from your Nohead project, set in `.env` (copy [`.env.example`](.env.example)):
+The server needs one key from your Nohead project, set in `.env` (copy [`.env.example`](.env.example)):
 
-- **`NOHEAD_API_KEY`**, an [API key](https://docs.nohead.io/guides/api-keys) of its own: in the web app, under **API keys**, create one with **Published records only** on and the **Read records** and **Read assets** scopes. Only the server uses it.
+- **`NOHEAD_API_KEY`**, an [API key](https://docs.nohead.io/guides/api-keys) of its own: in the web app, under **API keys**, create one with **Published records only** on and the **Read records** and **Read assets** scopes. Only the server uses it: the app asks your website for its content, and holds no key.
 
 The site's address, such as `https://example.com`, goes in [`wrangler.jsonc`](wrangler.jsonc) as `SITE_URL`, for its canonical links, sitemap and default share image. It can wait until you know it: without it, the pages leave out the canonical links and that image.
 
@@ -92,13 +104,36 @@ pnpm wrangler secret put NOHEAD_API_KEY
 
 **Visitors download no JavaScript.** Nothing on these pages needs it, and React and Expo's router would add about 300 KB to each first visit. [`+html.tsx`](src/app/+html.tsx) leaves their scripts out of what's deployed, while `pnpm dev` keeps them, for Fast Refresh. If you add something interactive, set `hydrate` to `true` in that file, and take out the line in `worker.ts` that drops Expo's own script.
 
+## How the app works
+
+**The website and the app share their addresses.** A route in [`src/app`](src/app) names a screen, such as `#screens/venue`, and `imports` in [`package.json`](package.json) finds it in [`src/website`](src/website) for the web and in [`src/mobile`](src/mobile) for a phone. So a new route needs a file in both. What they share, such as the dates and the order of the programme, is in [`src/lib`](src/lib).
+
+**The app keeps a copy of the conference.** It reads all of it in one request, about 15 KB, from [`/api/conference`](<src/app/api/conference+api.ts>) on your website, keeps it on the phone with the pictures, and draws every screen from that copy ([`conference.ts`](src/mobile/conference.ts)). It reads it again when it's opened and every two minutes while it's on the screen. When it can't, it says how old its copy is. Only the first start needs a connection.
+
+**It's drawn with native parts:** the phone's own tab bar and page transitions, and rich text as native text rather than a web page ([`rich-text.tsx`](src/mobile/rich-text.tsx)).
+
+## Building the app
+
+Deploy the website first, since the app reads from it, and put its address in [`app.json`](app.json) as `origin`. Then build the app with [EAS Build](https://docs.expo.dev/build/introduction/), or on your own computer with Xcode or Android Studio:
+
+```bash
+pnpm expo run:ios --configuration Release
+pnpm expo run:android --variant release
+```
+
+The first build makes `ios/` and `android/` from `app.json`. After a change to `app.json`, run `pnpm expo prebuild` to make them again.
+
+Change `KEY` in [`conference.ts`](src/mobile/conference.ts) if you change what `/api/conference` answers, and keep what older versions of the app read from it: people update when they like.
+
 ## Development
 
 It needs Node 26 or newer and [pnpm](https://pnpm.io).
 
 ```bash
 pnpm install
-pnpm dev             # http://localhost:8081
+pnpm dev             # the website, at http://localhost:8081
+pnpm ios             # the app, in the iOS Simulator
+pnpm android         # the app, in an Android emulator
 pnpm check           # types
 pnpm lint            # ESLint
 pnpm format          # Prettier
@@ -106,9 +141,15 @@ pnpm format          # Prettier
 
 `pnpm preview` builds the site and runs it at `http://localhost:8787` on the Workers runtime, as it's deployed, apart from the edge cache.
 
+While you work on it, the app opens in [Expo Go](https://expo.dev/go) and reads its content through your own computer. To see it as it is during the conference, start it with a time from your programme to pretend it is:
+
+```bash
+EXPO_PUBLIC_NOW=2027-05-14T10:50+01:00 pnpm ios
+```
+
 ## Credits
 
-The typeface is [Anek Latin](https://fonts.google.com/specimen/Anek+Latin) by Ek Type, under the [SIL Open Font License](public/fonts/OFL.txt). The sessions' pictures and the maps are historical and free to use, and the speakers' portraits are AI-generated, from [UI Faces](https://uifaces.co): they are not real people. [`seed/images/README.md`](seed/images/README.md) lists them all.
+The typeface is [Anek Latin](https://fonts.google.com/specimen/Anek+Latin) by Ek Type, under the [SIL Open Font License](public/fonts/OFL.txt); the app uses [three cuts of it](assets/fonts/README.md). The sessions' pictures and the maps are historical and free to use, and the speakers' portraits are AI-generated, from [UI Faces](https://uifaces.co): they are not real people. [`seed/images/README.md`](seed/images/README.md) lists them all.
 
 ## License
 

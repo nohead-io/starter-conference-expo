@@ -46,5 +46,9 @@ export const overlap = (a: Session, b: Session) =>
   Date.parse(a.starts_at) < Date.parse(b.ends_at) && Date.parse(b.starts_at) < Date.parse(a.ends_at)
 
 /** "Joaquim Taveira and Henrique Vilaça" */
-export const names = (people: { name: string }[]) =>
-  new Intl.ListFormat("en-GB").format(people.map((person) => person.name))
+export function names(people: { name: string }[]) {
+  // Phones have no Intl.ListFormat.
+  const all = people.map((person) => person.name)
+  const last = all.pop() ?? ""
+  return all.length ? `${all.join(", ")} and ${last}` : last
+}

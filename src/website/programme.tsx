@@ -1,6 +1,6 @@
 import { useLoaderData } from "expo-router"
 import type { CSSProperties } from "react"
-import type { loader } from "@/app/programme/index"
+import type { loader } from "@/app/(tabs)/programme/index"
 import type { Announcement, Session } from "@/lib/content"
 import { dateRange, dayName, dayNumber } from "@/lib/dates"
 import { isBreak, names, type Day } from "@/lib/programme"

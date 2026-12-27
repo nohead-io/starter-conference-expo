@@ -1,5 +1,5 @@
 import { useLoaderData } from "expo-router"
-import type { loader } from "@/app/venue"
+import type { loader } from "@/app/(tabs)/venue"
 import { site } from "@/lib/site"
 import { Meta } from "./meta"
 import styles from "./venue.module.css"

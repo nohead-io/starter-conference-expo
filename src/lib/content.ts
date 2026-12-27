@@ -1,6 +1,7 @@
-// Every read from Nohead, for the routes' loaders. It uses the API key, so it
-// runs on the server only: components get what a loader returns.
-import { Nohead, type NoheadRecord } from "@nohead/sdk"
+// Every read from Nohead, for the website's loaders and the app's API route. It
+// uses the API key, so it runs on the server only: the website's pages get what
+// a loader returns, and the app what /api/conference does.
+import { Nohead, type NoheadRecord, type RichTextNode } from "@nohead/sdk"
 import type {
   AnnouncementsData,
   QuestionsData,
@@ -44,14 +45,37 @@ export interface Announcement extends Pick<AnnouncementsData, "title" | "body" |
   session: string | null
 }
 
+/**
+ * Rich text as Nohead stores it: a tree of blocks and text. The website asks for
+ * HTML instead, but phones have nothing to show HTML with, so the app draws this.
+ */
+export interface RichText extends RichTextNode {
+  content?: RichText[]
+  /** The picture itself, when the block is one: Nohead stores its ID, and `readFullSessions` adds this. */
+  image?: Image | null
+}
+
+/** All of the conference, in one piece: the app keeps it on the phone, for when there's no signal. */
+export interface Conference {
+  sessions: (Session & { description: RichText | null })[]
+  speakers: Speaker[]
+  rooms: Room[]
+  announcements: Announcement[]
+}
+
 export interface Question extends Pick<QuestionsData, "session" | "question" | "name"> {
   id: string
 }
 
 type SpeakerRecord = NoheadRecord<SpeakersData, { photo: Image | null }>
 type SessionRecord = NoheadRecord<
-  SessionsData<unknown>,
-  { room: NoheadRecord<RoomsData> | null; speakers: SpeakerRecord[]; image: Image | null }
+  SessionsData<RichTextNode>,
+  {
+    room: NoheadRecord<RoomsData> | null
+    speakers: SpeakerRecord[]
+    image: Image | null
+    description?: (Image & { id: string })[]
+  }
 >
 
 let client: Nohead | undefined
@@ -84,14 +108,30 @@ function image(asset: Image | null | undefined): Image | null {
   return { image_url, alt: alt ?? "", width, height }
 }
 
+/** Rich text with its pictures in it. They only stand between its other blocks, not inside them. */
+function illustrated(text: RichText | undefined, assets: (Image & { id: string })[] = []) {
+  if (!text) return null
+  const content = text.content?.map((node) => {
+    if (node.type !== "image") return node
+    const found = image(assets.find(({ id }) => id === node.attrs?.asset_id))
+    // Its alt text here, not the asset's: empty means it's decorative.
+    return { ...node, image: found && { ...found, alt: node.attrs?.alt ?? "" } }
+  })
+  return { ...text, content }
+}
+
 /** Every session, in the programme's order: by time, then by the order of the rooms. */
-export const readSessions = () =>
-  remember("sessions", async (): Promise<Session[]> => {
+export async function readSessions(): Promise<Session[]> {
+  return (await readFullSessions()).map(({ description, ...session }) => session)
+}
+
+const readFullSessions = () =>
+  remember("sessions", async (): Promise<Conference["sessions"]> => {
     const records: SessionRecord[] = await Array.fromAsync(
       nohead().records.list<SessionRecord["data"], SessionRecord["expanded"]>("sessions", {
         sort: "starts_at",
         limit: 100,
-        expand: ["room", "image", "speakers.photo"],
+        expand: ["room", "image", "speakers.photo", "description"],
       })
     )
     return records
@@ -117,6 +157,7 @@ export const readSessions = () =>
           photo: image(speaker.expanded.photo),
         })),
         image: image(expanded.image),
+        description: illustrated(data.description, expanded.description),
       }))
       .sort(
         (a, b) =>
@@ -186,3 +227,18 @@ export const readQuestions = () =>
     const records = await Array.fromAsync(nohead().records.list<QuestionsData>("questions", { limit: 100 }))
     return records.map(({ id, data: { session, question, name } }) => ({ id, session, question, name }))
   })
+
+export async function readConference(): Promise<Conference> {
+  const [sessions, speakers, rooms, announcements] = await Promise.all([
+    readFullSessions(),
+    readSpeakers(),
+    readRooms(),
+    readAnnouncements(),
+  ])
+  return {
+    sessions,
+    speakers,
+    rooms,
+    announcements,
+  }
+}

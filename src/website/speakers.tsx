@@ -1,5 +1,5 @@
 import { useLoaderData } from "expo-router"
-import type { loader } from "@/app/speakers/index"
+import type { loader } from "@/app/(tabs)/speakers/index"
 import { site } from "@/lib/site"
 import { A } from "./a"
 import { Meta } from "./meta"

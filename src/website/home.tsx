@@ -1,5 +1,5 @@
 import { useLoaderData } from "expo-router"
-import type { loader } from "@/app/index"
+import type { loader } from "@/app/(tabs)/index"
 import type { Announcement, Session, Speaker } from "@/lib/content"
 import { dateRange, dayName, dayNumber, longDate, time } from "@/lib/dates"
 import { inkOfSpeaker, isBreak, names, type Day } from "@/lib/programme"

@@ -1,6 +1,8 @@
 # Seed content and generated files keep their own shape.
 seed/
 dist/
+/ios/
+/android/
 .expo/
 .wrangler/
 expo-env.d.ts

@@ -1,4 +1,4 @@
-# Lint, types, formatting and a build, on every push to main and every pull
+# Lint, types, formatting, the website's build and the app's bundles, on every push to main and every pull
 # request. None of them needs an API key: pages are rendered on request.
 name: CI
 
@@ -30,3 +30,4 @@ jobs:
       - run: pnpm check
       - run: pnpm format:check
       - run: pnpm build
+      - run: pnpm expo export --platform ios --platform android --output-dir "$RUNNER_TEMP/app"
