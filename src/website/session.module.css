@@ -1,0 +1,183 @@
+.head {
+  display: grid;
+  gap: 1.75rem 4rem;
+  padding: clamp(1.5rem, 4vw, 3.5rem) var(--gutter) 0;
+  color: var(--key);
+}
+.yellow {
+  background: var(--yellow);
+}
+.sea {
+  background: var(--sea);
+}
+.head h1 {
+  margin-left: -0.03em;
+  font-size: clamp(3.75rem, 11.5vw, 12.5rem);
+  letter-spacing: -0.035em;
+  line-height: 0.82;
+}
+.summary {
+  max-width: 24em;
+  font-size: clamp(1.35rem, 2.1vw, 2rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+/* A slip of paper with what you need to know, over the picture's edge. */
+.slip {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.1rem;
+  margin-bottom: var(--gutter);
+  padding: 1.5rem 1.5rem 1.1rem;
+  background: var(--paper);
+  color: var(--text);
+}
+.slip > p {
+  font-weight: 700;
+}
+.slip b {
+  display: block;
+  font-size: 2rem;
+  font-weight: 800;
+  font-stretch: 84%;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+.slip a {
+  text-decoration: none;
+}
+.slip a:hover {
+  text-decoration: underline;
+}
+.slip .cancelled,
+.announcement h2,
+.announcement p:last-child {
+  color: var(--change);
+}
+.slip .cancelled {
+  font-size: 2.75rem;
+  font-weight: 800;
+  font-stretch: 84%;
+  line-height: 0.9;
+}
+.announcement {
+  padding-top: 1rem;
+  border-top: 2px solid currentColor;
+}
+.announcement h2 {
+  font-size: 1.75rem;
+  line-height: 0.96;
+}
+.announcement p {
+  margin-top: 0.7rem;
+  line-height: 1.4;
+}
+/* The number goes in the corner last. */
+.announcement p:last-child {
+  margin-top: 1.25rem;
+  font-size: 4.5rem;
+  font-weight: 800;
+  font-stretch: 82%;
+  line-height: 0.74;
+}
+
+.picture {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  max-height: 90vh;
+  object-fit: cover;
+}
+
+.body {
+  display: grid;
+  gap: 2.5rem 5rem;
+  padding: clamp(2rem, 5vw, 5rem) var(--gutter) 0;
+}
+.body > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 20rem));
+  align-content: start;
+  gap: 2rem 1.5rem;
+  line-height: 1.3;
+}
+.body > ul a {
+  display: block;
+  text-decoration: none;
+}
+.body > ul b {
+  display: block;
+  margin: 1rem 0 0.3rem;
+  font-size: 2rem;
+  font-weight: 800;
+  font-stretch: 84%;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+.body > ul a:hover b {
+  text-decoration: underline;
+}
+
+.questions {
+  margin-top: var(--gap);
+  padding: clamp(2rem, 4vw, 4rem) var(--gutter);
+  background: var(--block);
+  color: #fff;
+}
+.questions h2 {
+  font-size: 1.375rem;
+  line-height: 1.1;
+}
+.questions blockquote {
+  margin-top: 2rem;
+}
+.questions blockquote p {
+  max-width: 20em;
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  font-weight: 800;
+  font-stretch: 82%;
+  letter-spacing: -0.022em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+.questions blockquote footer {
+  margin-top: 0.8rem;
+}
+
+.sameTime {
+  padding: var(--gap) var(--gutter) 0;
+}
+.sameTime h2 {
+  margin-bottom: 0.5em;
+  font-size: clamp(2.25rem, 4vw, 4rem);
+}
+
+@media (min-width: 60rem) {
+  .head {
+    grid-template-columns: 1fr clamp(18rem, 29vw, 27rem);
+    grid-template-rows: auto 1fr;
+  }
+  .summary {
+    padding-bottom: 3rem;
+  }
+  .slip {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: end;
+    margin-bottom: -5rem;
+  }
+  .body {
+    grid-template-columns: minmax(0, 34rem) 20rem;
+    justify-content: space-between;
+    padding-left: max(var(--gutter), 16.5vw);
+  }
+  .sameTime {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+  }
+}
+@media (max-width: 47.99rem) {
+  .picture {
+    aspect-ratio: 1;
+  }
+}

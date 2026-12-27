@@ -1,0 +1,27 @@
+{
+  "expo": {
+    "name": "Small Corrections",
+    "slug": "small-corrections",
+    "scheme": "smallcorrections",
+    "version": "1.0.0",
+    "web": {
+      "output": "server",
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-router",
+        {
+          "sitemap": false,
+          "asyncRoutes": { "web": false },
+          "headers": {
+            "X-Content-Type-Options": "nosniff",
+            "Referrer-Policy": "strict-origin-when-cross-origin",
+            "X-Frame-Options": "DENY"
+          }
+        }
+      ]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}

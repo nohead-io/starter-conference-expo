@@ -27,6 +27,17 @@
 
 Some show a place other than the session's: a Paris street map for the folded one, Boston Harbor for the practice chart, and a Welsh estate for Albertina's fields.
 
+## The website's own
+
+Four pictures in `public/images/` are cut from the same sources, and belong to the site rather than the project:
+
+| File | Cut from | Where it shows |
+|---|---|---|
+| `douro-lines.webp` | The 1832 Porto map of `above-the-siphon.jpg`: its engraved lines alone. The land and the water are drawn in [`chart.tsx`](../../src/website/chart.tsx) | The home page |
+| `chart-corner.webp` | The Falmouth chart of `the-number-goes-in-the-corner-last.jpg` | The home page |
+| `venue-stone.webp` | The lithographic stones of `everything-on-the-stone-is-backwards.jpg` | The venue page |
+| `venue-plan.webp` | The 1892 Porto plan of `the-sewer-that-waited-fourteen-years.jpg` | The venue page |
+
 ## Speakers
 
 `speakers/<slug>.jpg`. **These people don't exist.** They're AI-generated portraits from [UI Faces](https://uifaces.co) (chosen 2026-12-25), whose [license](https://uifaces.co/licenses) allows commercial use of the free AI-generated images. Marcus's is cropped.

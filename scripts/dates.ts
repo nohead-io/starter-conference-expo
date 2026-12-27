@@ -1,5 +1,4 @@
-/** The conference's time zone, as in the schema's `time_zone`. */
-export const timeZone = "Europe/Lisbon"
+import { timeZone } from "../src/lib/dates.ts"
 
 /**
  * How far the conference moves once it's over: a few months, so that it's well

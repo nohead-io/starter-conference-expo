@@ -3,25 +3,55 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "main": "expo-router/entry",
   "engines": {
     "node": ">=26"
   },
+  "imports": {
+    "#screens/*": "./src/website/*.tsx"
+  },
   "scripts": {
-    "check": "tsc --noEmit",
+    "dev": "expo start --web",
+    "build": "expo export --platform web --clear",
+    "preview": "pnpm build && wrangler dev",
+    "lint": "expo lint",
+    "check": "expo customize tsconfig.json && tsc --noEmit && tsc --noEmit -p scripts",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "seed": "node scripts/seed.ts",
     "seed:dates": "node scripts/seed-dates.ts"
   },
+  "cloudflare": {
+    "bindings": {
+      "NOHEAD_API_KEY": {
+        "description": "An API key of your Nohead project with **Published records only** on, and the **Read records** and **Read assets** scopes."
+      }
+    }
+  },
   "dependencies": {
     "@nohead/sdk": "0.34.0",
-    "yaml": "^2.9.1"
+    "expo": "~58.1.5",
+    "expo-constants": "~58.0.16",
+    "expo-linking": "~58.0.18",
+    "expo-router": "~58.1.2",
+    "expo-server": "~58.1.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.2",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.31.0",
+    "react-native-web": "~0.21.4"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
+    "@types/react": "~19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
     "nohead": "0.17.0",
     "prettier": "^3.10.3",
-    "typescript": "~6.0.3"
+    "typescript": "~6.0.3",
+    "wrangler": "^4.177.0",
+    "yaml": "^2.9.1"
   },
   "packageManager": "pnpm@12.9.1"
 }

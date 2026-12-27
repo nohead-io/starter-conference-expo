@@ -17,7 +17,7 @@ import type { AnnouncementsData, QuestionsData, RoomsData, SpeakersData } from "
 import { upcoming } from "./dates.ts"
 import { list, programme, seed, type Image } from "./files.ts"
 
-// The SDK reads NOHEAD_API_KEY (and NOHEAD_API_URL) itself.
+// The SDK reads NOHEAD_API_KEY itself.
 const nohead = new Nohead()
 
 /** The record being built's uploads, removed again if it isn't created. */

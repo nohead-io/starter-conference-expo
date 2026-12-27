@@ -1,9 +1,9 @@
 # News for attendees. The first two are published by the seed. The rest belong
 # to the days themselves, so they stay unpublished: publish one to see it
-# arrive in the app.
+# arrive.
 - title: The programme is up
   posted_at: 2026-12-18T10:00
-  body: Two days, fourteen speakers and one ladder. Save the sessions you want to see. Some of them clash; we’re sorry, and we’d have trouble choosing too.
+  body: Two days, fourteen speakers and one ladder. Some of the sessions clash; we’re sorry, and we’d have trouble choosing too.
   publish: true
 - title: Workshop lists open at the door
   posted_at: 2026-12-21T09:30

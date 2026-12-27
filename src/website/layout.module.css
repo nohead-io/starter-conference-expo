@@ -1,0 +1,94 @@
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -5rem;
+  z-index: 9;
+  padding: 0.6rem 1rem;
+  background: var(--key);
+  color: #fff;
+}
+.skip:focus {
+  top: 0.5rem;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem clamp(1rem, 3vw, 2.5rem);
+  padding: 0.7rem var(--gutter);
+}
+.name {
+  margin-right: auto;
+  padding: 0.35rem 0 0.1rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-stretch: 82%;
+  letter-spacing: -0.022em;
+  line-height: 0.92;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.header ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1rem, 2.4vw, 2rem);
+}
+.header li a {
+  display: block;
+  padding: 0.6rem 0 0.45rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.name:hover,
+.header li a:hover {
+  text-decoration: underline;
+}
+.header li a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 0.2em;
+}
+
+.footer {
+  --width: min(calc(100vw - var(--gutter) * 2), 30rem);
+  display: grid;
+  gap: 2rem 4rem;
+  align-items: end;
+  margin-top: var(--gap);
+  padding: clamp(2rem, 4vw, 4rem) var(--gutter);
+  background: var(--block);
+  color: #fff;
+}
+.footer div {
+  display: grid;
+  gap: 1.25rem;
+}
+.footer div p:last-child {
+  max-width: 40em;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 60rem) {
+  .footer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 47.99rem) {
+  .header {
+    flex-wrap: wrap;
+    padding-bottom: 0.1rem;
+  }
+  .header nav {
+    order: 3;
+    width: 100%;
+  }
+  .header ul {
+    justify-content: space-between;
+  }
+}
+/* The name and the tickets still fit on one line. */
+@media (max-width: 21.99rem) {
+  .name {
+    font-size: 1.4rem;
+  }
+}

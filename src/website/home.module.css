@@ -1,0 +1,441 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  color: var(--key);
+}
+.chart {
+  width: 100%;
+  height: clamp(34rem, 60vw, 62rem);
+}
+.hero div {
+  --width: min(56vw, 90rem);
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(var(--gutter) * 0.8);
+}
+.hero p {
+  max-width: 17em;
+  margin-top: 1.1em;
+  font-size: clamp(1.35rem, 2.3vw, 2.25rem);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 3rem;
+  padding: 1.15rem var(--gutter) 0.95rem;
+  background: var(--block);
+  color: #fff;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.notice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 0 1.5rem;
+  padding: 1.6rem var(--gutter) 0;
+}
+.notice > p {
+  color: var(--change);
+  font-size: 5.5rem;
+  font-weight: 800;
+  font-stretch: 82%;
+  line-height: 0.82;
+}
+.notice h2 {
+  color: var(--change);
+  font-size: clamp(1.5rem, 2.3vw, 2rem);
+  line-height: 1;
+}
+.notice div p {
+  max-width: 44em;
+  margin-top: 0.3rem;
+  line-height: 1.35;
+}
+
+.intro {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(2.5rem, 5vw, 5rem) var(--gutter) 0;
+}
+.big {
+  max-width: 19.5em;
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  font-weight: 800;
+  font-stretch: 82%;
+  letter-spacing: -0.022em;
+  line-height: 0.98;
+}
+.intro p:last-child {
+  max-width: 36em;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+@media (min-width: 60rem) {
+  .intro p:last-child {
+    margin-left: 50%;
+  }
+}
+
+/* The days */
+.days {
+  display: grid;
+  margin-top: var(--gap);
+  color: var(--key);
+}
+.day,
+.tickets {
+  padding: 1.75rem var(--gutter) 2.5rem;
+}
+.yellow {
+  background: var(--yellow);
+}
+.sea {
+  background: var(--sea);
+}
+.tickets {
+  background: var(--over);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.tickets p {
+  max-width: 24em;
+  margin-top: 1rem;
+}
+.days h2 {
+  line-height: 0.74;
+}
+.days h2 span {
+  display: block;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  line-height: 1;
+}
+.days h2 b {
+  display: block;
+  margin-left: -0.03em;
+  font-size: clamp(11rem, 22vw, 22rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+.tickets h2 b {
+  margin-top: 0.06em;
+  font-size: clamp(7rem, 12.2vw, 12.2rem);
+}
+.day ol {
+  margin-top: 2rem;
+}
+
+/* Two days are two sheets printed out of line: green where both inks land. */
+.overlapping {
+  --offset: clamp(1.5rem, 4vw, 4rem);
+  grid-template-columns: 1.5rem 1fr 1.5rem;
+}
+.overlapping .day:first-child {
+  grid-area: 1 / 1 / 2 / 3;
+  padding-right: 1rem;
+}
+.overlapping .day:nth-child(2) {
+  grid-area: 3 / 2 / 4 / 4;
+  padding-left: 1rem;
+}
+.overlapping .tickets {
+  grid-area: 2 / 2;
+  padding-inline: 1rem;
+}
+.overlapping::before,
+.overlapping::after {
+  content: "";
+}
+.overlapping::before {
+  grid-area: 2 / 1;
+  background: var(--yellow);
+}
+.overlapping::after {
+  grid-area: 2 / 3;
+  background: var(--sea);
+}
+@media (min-width: 60rem) {
+  .overlapping {
+    grid-template: var(--offset) 1fr var(--offset) / 1.18fr 0.74fr 1.18fr;
+  }
+  .overlapping .day:first-child {
+    grid-area: 1 / 1 / 3 / 2;
+    padding: 2rem 2rem 3rem var(--gutter);
+  }
+  .overlapping .day:nth-child(2) {
+    grid-area: 2 / 3 / 4 / 4;
+    padding: 2rem var(--gutter) 3rem 2rem;
+  }
+  .overlapping .tickets {
+    grid-area: 2 / 2;
+    padding: 2rem 1.75rem;
+  }
+  .overlapping::before {
+    grid-area: 1 / 2;
+  }
+  .overlapping::after {
+    grid-area: 3 / 2;
+  }
+}
+
+/* From the programme */
+.highlights {
+  display: grid;
+  row-gap: clamp(2.5rem, 6vw, 6rem);
+  padding-top: var(--gap);
+}
+.highlights img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.highlights div {
+  padding: 1.2rem var(--gutter) 0;
+}
+.highlights h2 {
+  font-size: clamp(2rem, 4vw, 4rem);
+}
+.highlights p {
+  max-width: 30em;
+  margin-top: 0.8rem;
+}
+.highlights .by {
+  margin-top: 0.4rem;
+  font-weight: 700;
+}
+@media (min-width: 60rem) {
+  .highlights {
+    grid-template-columns: 7fr 5fr;
+  }
+  .highlights article:first-child {
+    grid-column: 1 / -1;
+  }
+  .highlights article:first-child img {
+    aspect-ratio: 1.9;
+  }
+  /* A slip of paper on the first picture. */
+  .highlights article:first-child div {
+    position: relative;
+    width: 54%;
+    margin-top: -8rem;
+    padding: 1.75rem 2rem 0 var(--gutter);
+    background: var(--paper);
+  }
+  .highlights article:first-child h2 {
+    font-size: clamp(3rem, 5.6vw, 6rem);
+    line-height: 0.88;
+  }
+  .highlights article:first-child p {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  .highlights article:nth-child(3) {
+    margin-top: 11rem;
+    padding-left: clamp(1.5rem, 3vw, 3rem);
+  }
+  .highlights article:nth-child(3) div {
+    padding-left: 0;
+  }
+}
+
+/* Habits */
+.habits {
+  display: grid;
+  margin-top: var(--gap);
+}
+.wrong,
+.sheet {
+  padding: clamp(2rem, 4vw, 4rem) var(--gutter);
+}
+.wrong {
+  background: var(--block);
+  color: #fff;
+}
+.wrong h2 {
+  font-size: clamp(3.75rem, 8.6vw, 8.5rem);
+  line-height: 0.82;
+  text-wrap: wrap;
+}
+.wrong p {
+  max-width: 27em;
+  margin-top: 2rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.sheet {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: clamp(1rem, 2vw, 2rem);
+  background: var(--yellow);
+  color: var(--key);
+}
+.sheet h2 {
+  font-size: clamp(2.5rem, 4vw, 4rem);
+}
+.sheet p {
+  max-width: 34em;
+  margin-top: 1rem;
+}
+.sheet .number {
+  margin: auto 0 0 -0.03em;
+  padding-top: 2.5rem;
+  font-size: clamp(9rem, 17vw, 17rem);
+  font-weight: 800;
+  font-stretch: 82%;
+  letter-spacing: -0.04em;
+  line-height: 0.74;
+}
+@media (min-width: 60rem) {
+  .habits {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+/* Speakers */
+.speakers {
+  padding-top: var(--gap);
+}
+.speakers h2,
+.speakers > p {
+  padding: 0 var(--gutter);
+}
+.speakers h2 {
+  margin-bottom: 0.35em;
+  font-size: clamp(3.25rem, 8.6vw, 8.5rem);
+}
+.speakers > p {
+  margin-top: 1.6rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+}
+.speakers ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  row-gap: 1.6rem;
+}
+.speakers li > a {
+  display: block;
+  text-decoration: none;
+}
+.speakers b {
+  display: block;
+  padding: 0.8rem 0.8rem 0;
+  font-size: 1.375rem;
+  font-weight: 800;
+  font-stretch: 85%;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+.speakers a:hover b {
+  text-decoration: underline;
+}
+.speakers li > span {
+  display: block;
+  padding: 0.3rem 0.8rem 0;
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.25;
+}
+.speakers li:nth-child(odd) :is(b, a + span) {
+  padding-left: var(--gutter);
+}
+@media (min-width: 36rem) {
+  .speakers ul {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .speakers li:nth-child(n) :is(b, a + span) {
+    padding-left: 0.8rem;
+  }
+  .speakers li:nth-child(3n + 1) :is(b, a + span) {
+    padding-left: var(--gutter);
+  }
+}
+@media (min-width: 60rem) {
+  .speakers ul {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .speakers li:nth-child(n) :is(b, a + span) {
+    padding-left: 0.8rem;
+  }
+  .speakers li:nth-child(6n + 1) :is(b, a + span) {
+    padding-left: var(--gutter);
+  }
+}
+
+/* Announcements */
+.announcements {
+  padding-top: var(--gap);
+}
+.announcements img {
+  width: 100%;
+}
+.announcements figcaption {
+  max-width: 46em;
+  padding: 1.2rem var(--gutter) 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.announcements > h2 {
+  padding: 1.5em var(--gutter) 0.5em;
+  font-size: clamp(2.25rem, 4vw, 4rem);
+}
+.announcements ol {
+  padding: 0 var(--gutter);
+}
+.announcements li {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  padding: 1.1rem 0 1rem;
+  border-top: 2px solid currentColor;
+}
+.announcements li > span {
+  color: var(--change);
+  font-size: 3.25rem;
+  font-weight: 800;
+  font-stretch: 82%;
+  line-height: 0.86;
+}
+.announcements h3 {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+.announcements li p {
+  max-width: 40em;
+  margin-top: 0.35rem;
+  line-height: 1.35;
+}
+.announcements li p:last-child {
+  color: var(--soft);
+}
+
+@media (max-width: 47.99rem) {
+  .chart {
+    height: 42rem;
+  }
+  .hero div {
+    --width: calc(100vw - var(--gutter) * 2 - 0.25rem);
+  }
+  .notice {
+    gap: 0 1rem;
+  }
+  .highlights img {
+    aspect-ratio: 1;
+  }
+  .announcements figure {
+    overflow: hidden;
+  }
+  .announcements img {
+    width: auto;
+    max-width: none;
+    height: 11rem;
+  }
+}

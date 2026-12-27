@@ -1,0 +1,131 @@
+.head {
+  background: var(--yellow);
+  color: var(--key);
+}
+.head h1 {
+  margin-left: -0.03em;
+  padding: 0.22em var(--gutter) 0.2em;
+  font-size: 23vw;
+  letter-spacing: -0.035em;
+  line-height: 0.78;
+  text-wrap: wrap;
+}
+.head figure {
+  position: relative;
+}
+/* The photograph, printed in key on yellow. */
+.head img {
+  width: 100%;
+  aspect-ratio: 1.25;
+  object-fit: cover;
+  object-position: 25% 50%;
+  filter: grayscale(1) brightness(1.12);
+  mix-blend-mode: multiply;
+}
+.head figcaption {
+  padding: 0.7rem var(--gutter) 0.5rem;
+  font-size: 1rem;
+}
+@media (min-width: 48rem) {
+  .head h1 {
+    font-size: min(14.2vw, 16rem);
+  }
+  .head img {
+    aspect-ratio: 2;
+  }
+}
+
+.intro {
+  display: grid;
+  gap: 1.5rem 4rem;
+  padding: clamp(2.5rem, 5vw, 5rem) var(--gutter) 0;
+}
+.intro p:first-child {
+  font-size: clamp(2rem, 4.5vw, 4.5rem);
+  font-weight: 800;
+  font-stretch: 82%;
+  letter-spacing: -0.022em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+.intro p:last-child {
+  max-width: 34em;
+  font-size: 1.25rem;
+}
+
+.section {
+  padding: var(--gap) var(--gutter);
+}
+.section h2,
+.access h2 {
+  font-size: clamp(3rem, 7vw, 7rem);
+  line-height: 0.86;
+}
+.doors {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.section dl {
+  margin-top: 2rem;
+}
+.section dl > div {
+  display: grid;
+  gap: 0.3rem 4rem;
+  padding: 1.1rem 0 1rem;
+  border-top: 2px solid currentColor;
+}
+.section dt {
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-stretch: 84%;
+  letter-spacing: -0.015em;
+  line-height: 1;
+}
+.section dd {
+  max-width: 36em;
+}
+/* The room a session's page links to. */
+.section dl > div:target {
+  margin-inline: calc(var(--gutter) * -1);
+  padding-inline: var(--gutter);
+  background: var(--sea);
+  color: var(--key);
+}
+
+.plan img {
+  width: 100%;
+}
+.plan figcaption {
+  max-width: 48em;
+  padding: 1.2rem var(--gutter) 0;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+.access {
+  display: grid;
+  gap: 1.5rem 4rem;
+  padding: 0 var(--gutter);
+}
+
+@media (min-width: 60rem) {
+  .intro {
+    grid-template-columns: 1fr 1fr;
+  }
+  .section dl > div,
+  .access {
+    grid-template-columns: 1fr 1.4fr;
+  }
+}
+@media (max-width: 47.99rem) {
+  .plan img {
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+}
+/* A high contrast theme takes the ink out, so the photograph shows as it is. */
+@media (forced-colors: active) {
+  .head img {
+    mix-blend-mode: normal;
+  }
+}

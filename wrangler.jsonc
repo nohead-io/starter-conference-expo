@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "starter-conference-expo",
+  "main": "worker.ts",
+  "compatibility_date": "2026-12-01",
+  // Keeps rendered pages at Cloudflare's edge, for as long as worker.ts says.
+  "cache": { "enabled": true },
+  "assets": { "directory": "dist/client" },
+  // `expo export` has already bundled the server: its files go up as they are.
+  "base_dir": "dist/server",
+  "find_additional_modules": true,
+  "rules": [
+    { "type": "CommonJS", "globs": ["**/*.cjs"] },
+    { "type": "Text", "globs": ["**/*.json"], "fallthrough": false },
+  ],
+  // The website's address, such as https://example.com, for its canonical
+  // links, share images and sitemap.
+  "vars": { "SITE_URL": "" },
+  "observability": { "enabled": true },
+}

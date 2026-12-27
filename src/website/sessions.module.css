@@ -1,0 +1,40 @@
+.times {
+  white-space: nowrap;
+}
+.change {
+  color: var(--change);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.changeTitle {
+  margin-left: 0.25em;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 3.4rem 1fr;
+  align-items: baseline;
+  padding: 0.7rem 0 0.5rem;
+  border-top: 2px solid currentColor;
+  line-height: 1.3;
+}
+.list time {
+  font-weight: 700;
+}
+.list a {
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-stretch: 88%;
+  text-decoration: none;
+}
+.list a:hover {
+  text-decoration: underline;
+}
+.list span {
+  grid-column: 2;
+}
+.list span:empty {
+  display: none;
+}

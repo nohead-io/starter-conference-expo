@@ -1,5 +1,9 @@
 # Seed content and generated files keep their own shape.
 seed/
+dist/
+.expo/
+.wrangler/
+expo-env.d.ts
 pnpm-lock.yaml
 nohead.schema.yaml
 nohead-types.d.ts

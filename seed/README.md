@@ -10,7 +10,7 @@ Every map in the programme is wrong somewhere, and what matters is who notices a
 
 The starter shows the same thing: change a session once, and the website and every phone have the correction.
 
-The name is off a sea chart: paper charts list their "Small corrections" by year and number at the bottom left. The picture on Pauline's keynote shows one.
+The name is off a sea chart: until 2000, Admiralty charts listed their "Small corrections" by year and number at the bottom left. The picture on Pauline's keynote shows one.
 
 ## The facts
 
@@ -41,6 +41,7 @@ Dates in the text: only real history has years, and Pauline, Joaquim and Olímpi
 ## Sources
 
 - **Chart corrections:** UK Hydrographic Office, [Keeping charts up to date](https://assets.admiralty.co.uk/public/2021-11/Keeping%20ADMIRALTY%20Small%20Craft%20Charts%20up-to-date.pdf).
+- **The name:** UK Hydrographic Office, Chart 5011 (Symbols and Abbreviations used on Admiralty Charts), section A, item 7: "Charts revised prior to May 2000 have the legend 'Small corrections'".
 - **Sandy Island:** Seton and others in [Eos](https://earthbyte.org/Resources/Pdf/Seton_etal_SandyIsland_EOS2013.pdf) (2013).
 - **Nairobi's matatu map:** the [Digital Matatus paper](http://digitalmatatus.com/pdf/urban_transport_paper.pdf).
 - **Ben Nevis:** [NBC News](https://www.nbcnews.com/news/amp/wbna4027665), 22 January 2004. The magazine had lost the first of two bearings, so the copy says its directions were wrong, not that a number was misprinted.

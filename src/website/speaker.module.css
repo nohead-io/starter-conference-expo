@@ -1,0 +1,96 @@
+.head h1 {
+  margin-left: -0.03em;
+  padding: 0.2em var(--gutter) 0;
+  /* As wide as its longest word allows, with one word to a line. */
+  font-size: min(calc((100vw - 2 * var(--gutter)) / (var(--longest) * 0.45)), 9rem);
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+  overflow-wrap: normal;
+}
+
+.bio {
+  display: grid;
+  gap: 1rem 4rem;
+  padding: 2.5rem var(--gutter) 0;
+  font-size: 1.25rem;
+}
+.role {
+  font-size: clamp(1.75rem, 3vw, 3rem);
+  font-weight: 800;
+  font-stretch: 84%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.bio div p {
+  max-width: 34em;
+}
+.bio div p + p {
+  margin-top: 0.8rem;
+}
+
+.sessions {
+  margin-top: var(--gap);
+  color: var(--key);
+}
+.sessions article {
+  display: grid;
+}
+.yellow {
+  background: var(--yellow);
+}
+.sea {
+  background: var(--sea);
+}
+.sessions article > div {
+  padding: 1.6rem var(--gutter) 1.8rem;
+}
+.sessions img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+.sessions h2 {
+  margin: 0.35em 0 0.3em;
+  font-size: clamp(2.75rem, 5.2vw, 5.5rem);
+  line-height: 0.88;
+}
+.sessions p:first-child,
+.sessions p:last-child {
+  font-weight: 700;
+}
+.sessions p:last-child {
+  margin-top: 0.8rem;
+}
+
+@media (min-width: 60rem) {
+  .head {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 46vw);
+    align-items: end;
+  }
+  .head > span {
+    grid-area: 1 / 2;
+  }
+  .head h1 {
+    grid-area: 1 / 1;
+    padding-bottom: 0.16em;
+    font-size: min(calc((54vw - 2 * var(--gutter)) / (var(--longest) * 0.45)), 15rem);
+  }
+  .bio {
+    grid-template-columns: 1fr 1.4fr;
+  }
+  .sessions article {
+    grid-template-columns: 5fr 7fr;
+  }
+  .sessions article > div {
+    padding-block: 2.5rem;
+  }
+  .sessions article:nth-child(even) {
+    grid-template-columns: 7fr 5fr;
+  }
+  .sessions article:nth-child(even) > div {
+    order: 1;
+  }
+}

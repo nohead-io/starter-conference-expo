@@ -14,7 +14,7 @@ import type { AnnouncementsData } from "../nohead-types.d.ts"
 import { moved, stepsBehind, upcoming } from "./dates.ts"
 import { list, programme } from "./files.ts"
 
-// The SDK reads NOHEAD_API_KEY (and NOHEAD_API_URL) itself.
+// The SDK reads NOHEAD_API_KEY itself.
 const nohead = new Nohead()
 
 const sessions = await programme()

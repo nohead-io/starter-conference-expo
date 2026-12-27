@@ -1,14 +1,9 @@
 {
+  "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "target": "ESNext",
-    "lib": ["ESNext"],
-    "types": ["node"],
-    "module": "NodeNext",
     "strict": true,
-    "noEmit": true,
-    "skipLibCheck": true,
-    // The scripts import each other by their .ts names, which Node runs as they are.
-    "allowImportingTsExtensions": true
+    "noUncheckedIndexedAccess": true,
+    "paths": { "@/*": ["./src/*"] }
   },
-  "include": ["scripts"]
+  "include": ["src", "worker.ts", ".expo/types/**/*.ts", "expo-env.d.ts"]
 }
