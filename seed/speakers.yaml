@@ -1,0 +1,83 @@
+# The speakers, by surname. Photos are paths relative to seed/, credited in
+# seed/images/README.md. Every speaker is invented, and every website is on the
+# reserved .example domain.
+- name: Aart Dijksma
+  slug: aart-dijksma
+  role: Soil surveyor, Friesland
+  photo: { image: images/speakers/aart-dijksma.jpg, alt: "Aart, with tousled brown hair and a short beard, smiling in a thick grey jumper." }
+  bio: Aart surveys soil in the north of the Netherlands, with a hand drill, a bicycle and a notebook. He started on the peat, and a good part of what he mapped in his first years has since dried out and gone, so he has been back to survey some of the same fields again.
+- name: Marcus Ellery
+  slug: marcus-ellery
+  role: Archivist, Milwaukee
+  photo: { image: images/speakers/marcus-ellery.jpg, alt: "Marcus, with short dark hair, smiling in a light blue shirt in front of bookshelves." }
+  bio: Marcus was the last person hired by a fire insurance office in Milwaukee, and stayed until it closed. He kept its maps out of the skip and now looks after them for the city. He can tell a page that has been corrected from one that hasn’t by picking it up.
+- name: Marisol Etxebarria
+  slug: marisol-etxebarria
+  role: Paper conservator, Bilbao
+  photo: { image: images/speakers/marisol-etxebarria.jpg, alt: "Marisol, with wavy brown hair and large black-framed glasses, in a beige cardigan beside a bookcase." }
+  bio: Marisol repairs maps that people used, which she prefers to maps that people kept. Most arrive in a carrier bag. She works alone in Bilbao, in a room with a north window and a good kettle, and teaches a mending class on Thursday evenings.
+  website: https://etxebarria-paper.example
+- name: Maurice Kervella
+  slug: maurice-kervella
+  role: Cable ship navigator, retired, Brest
+  photo: { image: images/speakers/maurice-kervella.jpg, alt: "Maurice, with short grey hair, a grey beard and black-framed glasses, smiling in a navy T-shirt." }
+  bio: Maurice worked on cable ships in the Atlantic, finding broken cables on the sea floor and bringing the ends up to be joined. He is retired, and lives in Brest within sight of the harbour.
+- name: Amparo Lestón
+  slug: amparo-leston
+  role: Shellfish gatherer, Cambados
+  photo: { image: images/speakers/amparo-leston.jpg, alt: "Amparo, with long dark hair and a denim shirt, smiling outdoors on a green slope." }
+  bio: Amparo works the sandbanks of the Ría de Arousa on foot at low tide, as her mother and grandmother did. When her mother stopped going down to the water, Amparo sat with her for a winter and wrote down the names she used for each part of the sand.
+- name: Eilidh Maclennan
+  slug: eilidh-maclennan
+  role: Postwoman and mountain rescue volunteer, Wester Ross
+  photo: { image: images/speakers/eilidh-maclennan.jpg, alt: "Eilidh, with long fair hair and a grey jumper, on a rocky summit with mountains behind her." }
+  bio: Eilidh delivers the post along a single-track road in the north-west Highlands, to several houses that aren’t on the map. The rest of the time she volunteers with a mountain rescue team, and teaches navigation to its new members.
+  featured: true
+- name: Grace Otieno
+  slug: grace-otieno
+  role: Bus route mapper, Kisumu
+  photo: { image: images/speakers/grace-otieno.jpg, alt: "Grace, with a full head of dark, tightly curled hair and small hoop earrings, in a yellow top." }
+  bio: Grace was a matatu conductor in Kisumu for six years before she drew the city’s routes, first on the back of a ticket pad. The map now hangs in the bus park, where drivers correct it out loud as they walk past. She prints a new one when enough of them agree.
+  website: https://kisumu-routes.example
+  featured: true
+- name: Abena Owusu-Darko
+  slug: abena-owusu-darko
+  role: Geography teacher, Tamale
+  photo: { image: images/speakers/abena-owusu-darko.jpg, alt: "Abena, with shoulder-length black hair and black-framed glasses, smiling in a navy jacket." }
+  bio: Abena teaches geography to thirteen-year-olds in the north of Ghana. The first lesson of every year is an old map with a mountain range on it, and a window. She collects atlases with mistakes in them, and a pupil who spots a mistake before she does keeps the atlas.
+  featured: true
+- name: Albertina Seixas
+  slug: albertina-seixas
+  role: Chestnut and rye farmer, near Vinhais
+  photo: { image: images/speakers/albertina-seixas.jpg, alt: "Albertina, with long, windblown brown hair and a black top, smiling in front of a pale wall." }
+  bio: Albertina farms chestnuts and rye in the hills of Trás-os-Montes, on nineteen plots in fourteen places. She inherited them from people who knew where they were and hadn’t written it down. She has spent the last two years walking the edges with her neighbours. This is her first conference.
+  featured: true
+- name: Joaquim Taveira
+  slug: joaquim-taveira
+  role: Sewer inspector, Porto
+  photo: { image: images/speakers/joaquim-taveira.jpg, alt: "Joaquim, balding, with a greying beard and black-framed glasses, in a navy T-shirt." }
+  bio: Joaquim has inspected Porto’s sewers since 2001. He knows the city by what runs under it, and gives directions accordingly. He reads old engineering drawings for pleasure, and met Maurice at last year’s supper, where the two of them talked about finding leaks.
+- name: Pauline Treloar
+  slug: pauline-treloar
+  role: Chart corrector, Falmouth
+  photo: { image: images/speakers/pauline-treloar.jpg, alt: "Pauline, with loosely tied auburn hair, a fringe and round tortoiseshell glasses, in a pink top." }
+  bio: Pauline has corrected paper charts for ships since 2016, at a desk above a chandler’s in Falmouth. She has moved some two thousand buoys without getting wet. Fewer ships ask for paper every year, so she has started teaching other people to do the work.
+  website: https://treloar-charts.example
+  featured: true
+- name: Olímpia Valbom
+  slug: olimpia-valbom
+  role: Lithographic artist, Porto
+  photo: { image: images/speakers/olimpia-valbom.jpg, alt: "Olímpia, with long dark brown hair, smiling in a navy jumper." }
+  bio: Olímpia’s mother drew on stone at Litografia Valdrez until the week it closed, in 1994, at a desk under the third window of what is now the Drying Loft. She taught Olímpia at the kitchen table. Olímpia still draws on stone, mostly labels. She reads name badges in mirror writing and says it’s quicker.
+  featured: true
+- name: Henrique Vilaça
+  slug: henrique-vilaca
+  role: River pilot, retired, Foz do Douro
+  photo: { image: images/speakers/henrique-vilaca.jpg, alt: "Henrique, with grey hair and a short white beard, smiling in a navy jacket and an open-necked shirt." }
+  bio: Henrique piloted ships over the bar of the Douro for thirty-one years. He lives in Foz, a few minutes from the river mouth, and walks down to look at the bar every morning in case it has moved.
+- name: Katja Zupan
+  slug: katja-zupan
+  role: Mobility teacher and maker of tactile maps, Ljubljana
+  photo: { image: images/speakers/katja-zupan.jpg, alt: "Katja, with long, wavy blonde hair, in a dark shirt, with the straps of a leather rucksack on her shoulders." }
+  bio: Katja teaches blind people to get around cities on their own. She started making tactile maps because her pupils needed them for Monday and nobody else could deliver before June. She tests every map with the person it’s for, and most of them come back with something to move.
+  website: https://zupan-maps.example

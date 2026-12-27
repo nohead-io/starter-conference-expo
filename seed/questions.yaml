@@ -1,0 +1,29 @@
+# Questions sent from the app. The published ones show with their session. The
+# others are still waiting for someone to read them, as new ones do.
+- session: correct-a-chart-by-hand
+  question: If I make a mistake with the magenta pen, how do I correct the correction?
+  name: Ines
+  publish: true
+- session: the-cables-broke-in-order
+  question: How do you know which end of the break you’ve hooked?
+  name: Joaquim
+  publish: true
+- session: forty-names-for-one-beach
+  question: Who decides which names stay off the map?
+  publish: true
+- session: where-my-land-stops
+  question: Has a neighbour ever disagreed with you about the walnut?
+  name: Aart
+  publish: true
+- session: everything-on-the-stone-is-backwards
+  question: Did you print the 1892 plan of Porto?
+  publish: false
+- session: where-my-land-stops
+  question: Is this about the Ferreiras’ field behind the chapel? I think you should name them.
+  publish: false
+- session: the-sewer-that-waited-fourteen-years
+  question: will there be parking
+  publish: false
+- session: the-mountains-of-kong
+  question: test
+  publish: false

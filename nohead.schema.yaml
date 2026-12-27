@@ -1,0 +1,155 @@
+# Nohead schema: nohead schema diff | push. Collections are keyed by slug,
+# fields by API key (renaming a key is a new field). Field order is kept.
+collections:
+  sessions:
+    description: The programme. A session shows on the website and in the app while it's published.
+    fields:
+      title:
+        type: text
+        required: true
+        max_length: 90
+      slug:
+        type: text
+        required: true
+        description: The address of the session's page, /programme/<slug>.
+        format: slug
+      type:
+        type: enum
+        required: true
+        options:
+          - Keynote
+          - Talk
+          - Workshop
+          - Walk
+          - Social
+          - Break
+      starts_at:
+        type: date
+        required: true
+        include_time: true
+        time_zone: Europe/Lisbon
+      ends_at:
+        type: date
+        required: true
+        include_time: true
+        time_zone: Europe/Lisbon
+      cancelled:
+        type: boolean
+        description: Keeps it in the programme, marked as cancelled. To take it out altogether, unpublish it.
+      room:
+        type: relation
+        required: true
+        description: For a walk, where it meets.
+        collection: rooms
+      speakers:
+        type: relation
+        multiple: true
+        description: Shown in this order. None for breaks.
+        collection: speakers
+      summary:
+        type: long_text
+        required: true
+        description: One or two sentences, shown in the programme and in link previews.
+        max_length: 200
+      description:
+        type: rich_text
+        max_length: 5000
+      image:
+        type: asset
+        description: A map or photo for the session's page and its link previews. Landscape, at least 1600 pixels wide.
+        accepted_types:
+          - image/*
+      featured:
+        type: boolean
+        description: Shows it with its picture on the homepage. The first one is the largest.
+  speakers:
+    description: Everyone who gives a talk, a workshop or a walk.
+    fields:
+      name:
+        type: text
+        required: true
+        max_length: 80
+      slug:
+        type: text
+        required: true
+        description: The address of their page, /speakers/<slug>.
+        format: slug
+      role:
+        type: text
+        required: true
+        description: What they do, in a few words.
+        max_length: 80
+      photo:
+        type: asset
+        required: true
+        description: A portrait, square or taller than wide.
+        accepted_types:
+          - image/*
+      bio:
+        type: long_text
+        required: true
+        max_length: 600
+      website:
+        type: text
+        format: url
+      featured:
+        type: boolean
+        description: Shows them on the homepage.
+  rooms:
+    description: Where sessions happen, in the order of the programme's columns.
+    fields:
+      name:
+        type: text
+        required: true
+        max_length: 40
+      slug:
+        type: text
+        required: true
+        description: Its place on the venue page, /venue#<slug>.
+        format: slug
+      directions:
+        type: long_text
+        required: true
+        description: How to find it from the main entrance, and whether there are steps.
+        max_length: 300
+      order:
+        type: integer
+        required: true
+        description: Its column in the programme, from 1.
+  announcements:
+    description: News for attendees, newest first.
+    fields:
+      title:
+        type: text
+        required: true
+        description: "Publishing sends it to attendees' phones. To fix a mistake, edit it: that doesn't send it again."
+        max_length: 80
+      body:
+        type: long_text
+        max_length: 300
+      posted_at:
+        type: date
+        required: true
+        description: The date and time shown with it. The newest comes first.
+        include_time: true
+        time_zone: Europe/Lisbon
+      session:
+        type: relation
+        description: The session it's about, such as one that changed rooms. The app opens it.
+        collection: sessions
+  questions:
+    description: Questions sent from the app. They wait unpublished until your team reads them.
+    fields:
+      session:
+        type: relation
+        required: true
+        collection: sessions
+      question:
+        type: text
+        required: true
+        description: Publish it to show it with its session.
+        max_length: 300
+      name:
+        type: text
+        description: Who asked, if they said. Shown with the question.
+        max_length: 80

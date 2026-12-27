@@ -1,0 +1,13 @@
+# The rooms of Litografia Valdrez, in the order of the programme’s columns.
+- name: The Press Hall
+  slug: press-hall
+  directions: Ground floor, straight ahead from the entrance, no steps. The old press is still in it, and the chairs go round it.
+- name: The Stone Room
+  slug: stone-room
+  directions: Ground floor. Turn left at the entrance and go down the short ramp, no steps. It’s the coolest room in the building, so bring a jumper. There’s hardly any phone signal in there.
+- name: The Drying Loft
+  slug: drying-loft
+  directions: Second floor, up 41 steps from the Press Hall. The goods lift is beside the paper store on the ground floor; a volunteer runs it, so ask anyone with a yellow badge.
+- name: The Yard
+  slug: yard
+  directions: Through the Press Hall and out of the double doors at the back. There’s one low step, with a ramp beside it. Coffee and lunch are under the awning, and the walk leaves from the gate.

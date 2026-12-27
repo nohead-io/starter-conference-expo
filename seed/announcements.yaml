@@ -1,0 +1,30 @@
+# News for attendees. The first two are published by the seed. The rest belong
+# to the days themselves, so they stay unpublished: publish one to see it
+# arrive in the app.
+- title: The programme is up
+  posted_at: 2026-12-18T10:00
+  body: Two days, fourteen speakers and one ladder. Save the sessions you want to see. Some of them clash; we’re sorry, and we’d have trouble choosing too.
+  publish: true
+- title: Workshop lists open at the door
+  posted_at: 2026-12-21T09:30
+  body: Each workshop has twenty places. The lists are on paper, by the doors to the yard, and open when the doors do. You can’t book ahead.
+  publish: true
+- title: The doors are open
+  posted_at: 2027-05-14T09:00
+  body: Coffee is in the yard, through the Press Hall. Take a pencil. The sheet is on the wall to your left, and it’s already wrong.
+  publish: false
+- title: Bring a coat for the walk
+  posted_at: 2027-05-14T15:50
+  body: It’s windy at the river mouth. We leave from the yard gate at 16:15. It’s flat all the way, and the tram and bus 500 both come back.
+  session: above-the-siphon
+  publish: false
+- title: Correct a chart by hand is now in the Stone Room
+  posted_at: 2027-05-15T12:20
+  body: "The goods lift has stopped between floors, with nobody in it. Pauline’s workshop moves from the Drying Loft to the Stone Room, on the ground floor: left at the entrance, down the ramp. Same time, 13:15. Bring a jumper."
+  session: correct-a-chart-by-hand
+  publish: false
+- title: Correction number 100
+  posted_at: 2027-05-15T14:50
+  body: Last year we stopped at 94. Number 100 went on the sheet at 14:46, and it’s about the toilets. Come and hear them all at 16:00.
+  session: the-last-correction
+  publish: false
