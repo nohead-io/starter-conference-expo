@@ -61,22 +61,29 @@ Times are kept and shown in the conference's own time zone. To hold yours somewh
 
 ## The demo content
 
-[`scripts/seed.ts`](scripts/seed.ts) uploads the demo content in `seed/` to a project, with its pictures. Push the schema first, then run it with an API key that has the `records:read`, `records:write` and `assets:write` scopes, and **Published records only** off:
+[`scripts/seed.ts`](scripts/seed.ts) uploads the demo content in `seed/` to a project, with its pictures. Push the schema first, then run it with a key of its own that can write: under **API keys**, create one with **Published records only** off and the **Read records**, **Write and publish records** and **Upload assets** scopes.
 
 ```bash
-NOHEAD_API_KEY=... pnpm seed
+NOHEAD_SEED_KEY=nohead_sk_... pnpm seed
 ```
 
-It creates what's missing and leaves what's already there alone, so running it again is safe. Four of the six announcements stay unpublished, for the days of the conference: publish one, such as the workshop's new room (and change the session's room to match), and see it on the website. Once the dates have passed, `pnpm seed:dates` moves the whole conference forward by 18 weeks. It changes nothing before then, so it can run on a schedule.
+Revoke the key when you're done: the site doesn't use it.
+
+It creates what's missing and leaves what's already there alone, so running it again is safe. Four of the six announcements stay unpublished, for the days of the conference: publish one, such as the workshop's new room (and change the session's room to match), and see it on the website. Once the dates have passed, `pnpm seed:dates` moves the whole conference forward by 18 weeks. It reads `NOHEAD_SEED_KEY` too, and changes nothing before then, so it can run on a schedule.
 
 [`seed/README.md`](seed/README.md) has the facts the sessions are built on.
 
 ## Keys
 
-The server reads two keys from your Nohead project, set in `.env` (copy [`.env.example`](.env.example)). Neither is in the app, which reads the content from your website and sends questions to it:
+The server needs one key from your Nohead project, an [API key](https://docs.nohead.io/guides/api-keys). In the web app, under **API keys**, choose **New API key**, name it and leave the rest as it is. Set it in `.env` (copy [`.env.example`](.env.example)):
 
-- **`NOHEAD_API_KEY`**, an [API key](https://docs.nohead.io/guides/api-keys) of its own: in the web app, under **API keys**, create one with **Published records only** on and the **Read records** and **Read assets** scopes.
-- **`NOHEAD_FORM_KEY`**, a second API key, for the questions attendees send: with only the **Write and publish records** scope, and **Published records only** off (such a key can't write). It can't read anything, but it can change and publish any record, so keep it on the server, which picks the fields it sets: someone can only send a question. Without this key, the app leaves the form out: to close the form, run `pnpm wrangler secret delete NOHEAD_FORM_KEY`. Each question is a record, read or not, and counts toward your [plan](https://docs.nohead.io/guides/plans-and-usage).
+```bash
+NOHEAD_API_KEY=nohead_pk_...
+```
+
+It can only read, and only what's published. It isn't in the app, which reads the content from your website.
+
+**Questions from attendees** are optional, and take a second API key, `NOHEAD_FORM_KEY`, with **Published records only** off and only the **Write and publish records** scope. Without it, the app leaves the form out: to close the form on a deployed site, run `pnpm wrangler secret delete NOHEAD_FORM_KEY`. The key can't read anything, but it can change and publish any record, so keep it on the server, which picks the fields it sets: someone can only send a question. Each question is a record, read or not, and counts toward your [plan](https://docs.nohead.io/guides/plans-and-usage).
 
 The site's address, such as `https://example.com`, goes in [`wrangler.jsonc`](wrangler.jsonc) as `SITE_URL`, for its canonical links, sitemap and default share image. It can wait until you know it: without it, the pages leave out the canonical links and that image.
 
@@ -114,7 +121,7 @@ The programme, the speakers, the rooms and the announcements are content: change
 
 ## Deploying to Cloudflare Workers
 
-Push the schema and seed the project first ([above](#the-content-model)). Then deploy with the button, which copies this repository into your GitHub account, creates the Worker, deploys on every push, and asks for the [keys](#keys):
+Push the schema and seed the project first ([above](#the-content-model)). Then deploy with the button, which copies this repository into your GitHub account, creates the Worker, deploys on every push, and asks for the [keys](#keys). The site runs with only `NOHEAD_API_KEY`.
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/nohead-io/starter-conference-expo)
 
@@ -125,15 +132,13 @@ pnpm build
 pnpm wrangler deploy
 ```
 
-The first deploy creates the Worker. Then set the [keys](#keys), one at a time, as each asks for its value:
+The first deploy creates the Worker. Then set the [site's key](#keys), which asks for its value:
 
 ```bash
 pnpm wrangler secret put NOHEAD_API_KEY
 ```
 
-```bash
-pnpm wrangler secret put NOHEAD_FORM_KEY
-```
+To let attendees ask questions, do the same for `NOHEAD_FORM_KEY`.
 
 ## How the website works
 

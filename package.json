@@ -32,7 +32,7 @@
         "description": "An API key of your Nohead project with **Published records only** on, and the **Read records** and **Read assets** scopes."
       },
       "NOHEAD_FORM_KEY": {
-        "description": "A second API key, for the questions attendees send from the app: only the **Write and publish records** scope, with **Published records only** off."
+        "description": "Optional, for the questions attendees send from the app: a second API key, with only the **Write and publish records** scope and **Published records only** off."
       }
     }
   },

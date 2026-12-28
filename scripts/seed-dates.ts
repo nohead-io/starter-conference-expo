@@ -3,7 +3,7 @@
 // time, and the demo is always coming up. Run it with a key that can read and
 // write records (records:read, records:write):
 //
-//   NOHEAD_API_KEY=... pnpm seed:dates
+//   NOHEAD_SEED_KEY=... pnpm seed:dates
 //
 // Until the last session has ended, it changes nothing, so it can run on a
 // schedule. If it stops part way, run it again: each record is compared with
@@ -14,8 +14,13 @@ import type { AnnouncementsData } from "../nohead-types.d.ts"
 import { moved, stepsBehind, upcoming } from "./dates.ts"
 import { list, programme } from "./files.ts"
 
-// The SDK reads NOHEAD_API_KEY itself.
-const nohead = new Nohead()
+// A key of its own, never the site's: NOHEAD_API_KEY can't write.
+const apiKey = process.env.NOHEAD_SEED_KEY
+if (!apiKey)
+  throw new Error(
+    "NOHEAD_SEED_KEY isn't set: create the key described in the README, under “The demo content”."
+  )
+const nohead = new Nohead({ apiKey })
 
 const sessions = await programme()
 const announcements = await list<AnnouncementsData>("announcements.yaml")
