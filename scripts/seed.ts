@@ -5,7 +5,7 @@
 // and assets (records:read, records:write, assets:write):
 //
 //   pnpm nohead schema push --yes
-//   NOHEAD_API_KEY=... pnpm seed
+//   NOHEAD_SEED_KEY=... pnpm seed
 //
 // It creates what is missing and leaves records that already exist alone,
 // matched by slug (announcements by title, questions by their text), so
@@ -17,8 +17,13 @@ import type { AnnouncementsData, QuestionsData, RoomsData, SpeakersData } from "
 import { upcoming } from "./dates.ts"
 import { list, programme, seed, type Image } from "./files.ts"
 
-// The SDK reads NOHEAD_API_KEY itself.
-const nohead = new Nohead()
+// A key of its own, never the site's: NOHEAD_API_KEY can't write.
+const apiKey = process.env.NOHEAD_SEED_KEY
+if (!apiKey)
+  throw new Error(
+    "NOHEAD_SEED_KEY isn't set: create the key described in the README, under “The demo content”."
+  )
+const nohead = new Nohead({ apiKey })
 
 /** The record being built's uploads, removed again if it isn't created. */
 let uploads: string[] = []
